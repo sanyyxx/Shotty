@@ -25,7 +25,11 @@ final class NonActivatingPanel: NSPanel {
 }
 
 /// Стеклянная подложка: Liquid Glass на macOS 26+, иначе обычный HUD-блюр.
+/// Подмена стекла для рендера картинок в документацию (scripts/docs). В обычной работе — nil.
+var glassOverride: ((CGFloat, NSView) -> NSView)?
+
 func makeGlass(cornerRadius: CGFloat, content: NSView) -> NSView {
+    if let glassOverride { return glassOverride(cornerRadius, content) }
     if #available(macOS 26.0, *) {
         let g = NSGlassEffectView()
         g.cornerRadius = cornerRadius

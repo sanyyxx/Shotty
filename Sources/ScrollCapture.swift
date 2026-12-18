@@ -104,6 +104,11 @@ final class SelectionView: NSView {
         NSGraphicsContext.restoreGraphicsState()
     }
 
+    /// Выделение без мыши — для рендера картинок в документацию (scripts/docs).
+    func previewSelect(from a: NSPoint, to b: NSPoint) {
+        start = a; current = b; updateSizeBadge(); needsDisplay = true
+    }
+
     private func updateSizeBadge() {
         guard let r = selRect, r.width > 0 else { sizeView.isHidden = true; sizeView.alphaValue = 0; sizeView.removeFromSuperview(); return }
         if sizeView.superview == nil { addSubview(sizeView) }
