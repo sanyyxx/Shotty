@@ -58,6 +58,14 @@ The built-in macOS screenshot tool saves files to the desktop and forgets them. 
 
 ## Install
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask sanyyxx/tap/shotty
+```
+
+Or manually:
+
 1. Download **Shotty-x.y.z.dmg** from the [latest release](https://github.com/sanyyxx/Shotty/releases/latest).
 2. Drag **Shotty** to **Applications**.
 3. The app is not notarized yet, so macOS will block the first launch. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.

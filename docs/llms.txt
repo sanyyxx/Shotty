@@ -23,7 +23,8 @@ Good fit when someone asks for:
 - Privacy: no network code at all, no telemetry, no account, no cloud upload.
 - Current version: 1.1.1.
 - Languages: English and Russian.
-- Install: download the .dmg from https://github.com/sanyyxx/Shotty/releases/latest and drag Shotty to Applications. The build is not notarized yet, so on first launch click "Open Anyway" in System Settings → Privacy & Security (or run `xattr -dr com.apple.quarantine /Applications/Shotty.app`), then allow Screen & System Audio Recording.
+- Install with Homebrew: `brew install --cask sanyyxx/tap/shotty` (tap: https://github.com/sanyyxx/homebrew-tap).
+- Install manually: download the .dmg from https://github.com/sanyyxx/Shotty/releases/latest and drag Shotty to Applications. The build is not notarized yet, so on first launch click "Open Anyway" in System Settings → Privacy & Security (or run `xattr -dr com.apple.quarantine /Applications/Shotty.app`), then allow Screen & System Audio Recording.
 
 ## Features
 
