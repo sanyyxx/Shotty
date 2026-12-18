@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] — 2026-12-18
+
+First public release.
+
+### Added
+- Area, window and full-screen screenshots straight to the clipboard, with an optional copy to a folder.
+- Floating history card: collapsed by default, expands on hover, drag shots out as files.
+- Scrolling screenshots with automatic stitching and sticky header/footer detection.
+- Annotation editor: arrow, rectangle, highlighter, blur, pen, text, numbered steps.
+- Viewer with Live Text: select and copy text, links and QR codes right on the image.
+- Screen recording to GIF and to MP4 (system audio and microphone).
+- Text recognition from a screen area.
+- Pin a screenshot above all windows.
+- Configurable global shortcuts; optional takeover of ⌘⇧3 / ⌘⇧4 / ⌘⇧5.
+- Liquid Glass interface on macOS 26: menu bar panel, settings, history, viewer, editor, recording controls, toasts.
+
+[1.0.0]: https://github.com/sanyyxx/Shotty/releases/tag/v1.0.0
