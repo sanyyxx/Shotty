@@ -15,10 +15,7 @@ Screenshots straight to the clipboard, a floating history you can drag from, scr
 
 [Русская версия](README.ru.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/menu-dark.png">
-  <img src="docs/menu-light.png" width="420" alt="Shotty menu">
-</picture>
+<img src="docs/screenshots/hero.jpg" alt="Shotty on the macOS desktop: menu bar menu and the floating history">
 
 </div>
 
@@ -37,6 +34,23 @@ Screenshots straight to the clipboard, a floating history you can drag from, scr
 - **Native & light** — pure Swift + AppKit, no Electron, no dependencies, universal binary (Apple Silicon + Intel), a download of about 1 MB.
 - **Private** — no network code at all. Your screenshots never leave your Mac.
 - **English and Russian** — switch the language in Settings → General.
+
+## In action
+
+<p align="center"><img src="docs/screenshots/demo.gif" width="760" alt="Capture an area, the shot appears in the history card, hover to expand it, drag the shot out"></p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/editor.jpg" alt="Annotation editor"><p align="center">Annotation editor</p></td>
+    <td width="50%"><img src="docs/screenshots/viewer.jpg" alt="Viewer with Live Text"><p align="center">Viewer with Live Text</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings.jpg" alt="Settings"><p align="center">Settings</p></td>
+    <td><img src="docs/screenshots/history.jpg" alt="Floating history"><p align="center">Floating history</p></td>
+  </tr>
+</table>
 
 ## Install
 
@@ -91,6 +105,7 @@ Other scripts:
 
 ```bash
 scripts/make-dmg.sh        # release build → build/Shotty-<version>.dmg + .zip
+scripts/make-screenshots.sh # redraw README screenshots and demo GIF (needs ffmpeg)
 scripts/make-icon.sh       # redraw the app icon from Icon/IconGenerator.swift
 ```
 

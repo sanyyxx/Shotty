@@ -15,10 +15,7 @@
 
 [English version](README.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/menu-dark.png">
-  <img src="docs/menu-light.png" width="420" alt="Меню Shotty">
-</picture>
+<img src="docs/screenshots/hero.jpg" alt="Shotty на рабочем столе macOS: меню в строке меню и история снимков">
 
 </div>
 
@@ -37,6 +34,23 @@
 - **Нативно и легко** — чистый Swift + AppKit, без Electron и зависимостей, универсальный бинарник (Apple Silicon + Intel), около 1 МБ.
 - **Приватно** — в приложении вообще нет сетевого кода. Снимки никуда не уходят с твоего Mac.
 - **Русский и английский** — по умолчанию интерфейс на английском, русский включается в Настройки → General → Language.
+
+## В деле
+
+<p align="center"><img src="docs/screenshots/demo.gif" width="760" alt="Выделил область, снимок появился в истории, навёл — история раскрылась, перетащил снимок"></p>
+
+## Скриншоты
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/editor.jpg" alt="Редактор пометок"><p align="center">Редактор пометок</p></td>
+    <td width="50%"><img src="docs/screenshots/viewer.jpg" alt="Просмотр с Live Text"><p align="center">Просмотр с Live Text</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings.jpg" alt="Настройки"><p align="center">Настройки</p></td>
+    <td><img src="docs/screenshots/history.jpg" alt="История снимков"><p align="center">История снимков</p></td>
+  </tr>
+</table>
 
 ## Установка
 
@@ -91,6 +105,7 @@ open build/Shotty.app
 
 ```bash
 scripts/make-dmg.sh        # релизная сборка → build/Shotty-<версия>.dmg + .zip
+scripts/make-screenshots.sh # перерисовать скриншоты и демо-GIF для README (нужен ffmpeg)
 scripts/make-icon.sh       # перерисовать иконку из Icon/IconGenerator.swift
 ```
 
