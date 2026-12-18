@@ -20,7 +20,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <plist version="1.0"><dict>
   <key>CFBundleName</key><string>Shotty</string>
   <key>CFBundleDisplayName</key><string>Shotty</string>
-  <key>CFBundleIdentifier</key><string>local.shotty.app</string>
+  <key>CFBundleIdentifier</key><string>io.github.sanyyxx.Shotty</string>
   <key>CFBundleExecutable</key><string>Shotty</string>
   <key>CFBundleIconFile</key><string>Shotty</string>
   <key>CFBundlePackageType</key><string>APPL</string>

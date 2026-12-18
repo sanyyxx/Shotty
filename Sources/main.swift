@@ -184,6 +184,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func quit() { NSApp.terminate(nil) }
 }
 
+Migration.run() // до первого обращения к настройкам
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate
