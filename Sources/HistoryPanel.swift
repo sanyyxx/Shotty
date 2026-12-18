@@ -29,6 +29,7 @@ final class NonActivatingPanel: NSPanel {
 var glassOverride: ((CGFloat, NSView) -> NSView)?
 
 func makeGlass(cornerRadius: CGFloat, content: NSView) -> NSView {
+    let content = centeredRow(content)
     if let glassOverride { return glassOverride(cornerRadius, content) }
     if #available(macOS 26.0, *) {
         let g = NSGlassEffectView()
@@ -43,6 +44,45 @@ func makeGlass(cornerRadius: CGFloat, content: NSView) -> NSView {
     content.autoresizingMask = [.width, .height]
     v.addSubview(content)
     return v
+}
+
+/// Горизонтальный стек, растянутый через frame, сжимается до своей высоты и прилипает к низу капсулы.
+/// Кладём его в подложку и центрируем по вертикали ограничениями.
+private func centeredRow(_ view: NSView) -> NSView {
+    guard let stack = view as? NSStackView, stack.orientation == .horizontal else { return view }
+    let host = NSView(frame: stack.frame)
+    host.autoresizingMask = [.width, .height]
+    stack.translatesAutoresizingMaskIntoConstraints = false
+    host.addSubview(stack)
+    NSLayoutConstraint.activate([
+        stack.leadingAnchor.constraint(equalTo: host.leadingAnchor),
+        stack.trailingAnchor.constraint(equalTo: host.trailingAnchor),
+        stack.centerYAnchor.constraint(equalTo: host.centerYAnchor),
+    ])
+    return host
+}
+
+/// Ячейка, которая рисует текст по центру по вертикали (обычная прижимает его к верху).
+final class VCenteredTextCell: NSTextFieldCell {
+    override func titleRect(forBounds rect: NSRect) -> NSRect {
+        var r = super.titleRect(forBounds: rect)
+        let h = cellSize(forBounds: rect).height
+        r.origin.y = rect.minY + ((rect.height - h) / 2).rounded()
+        r.size.height = h
+        return r
+    }
+    override func drawInterior(withFrame cellFrame: NSRect, in controlView: NSView) {
+        super.drawInterior(withFrame: titleRect(forBounds: cellFrame), in: controlView)
+    }
+}
+
+/// Надпись для счётчиков-«пилюль»: текст по центру и по горизонтали, и по вертикали.
+func pillLabel() -> NSTextField {
+    let f = NSTextField(frame: .zero)
+    f.cell = VCenteredTextCell(textCell: "")
+    f.isEditable = false; f.isSelectable = false
+    f.isBordered = false; f.drawsBackground = false
+    return f
 }
 
 /// Настоящий радиус скругления окна — чтобы стекло внутри совпадало с рамкой окна.
@@ -176,7 +216,7 @@ final class HistoryPanel: NSObject {
         title.frame.origin = NSPoint(x: 4, y: (28 - title.frame.height) / 2)
         header.addSubview(title)
 
-        countBadge = NSTextField(labelWithString: "")
+        countBadge = pillLabel()
         countBadge.font = .monospacedDigitSystemFont(ofSize: 11, weight: .semibold)
         countBadge.textColor = .secondaryLabelColor
         countBadge.alignment = .center
@@ -215,7 +255,7 @@ final class HistoryPanel: NSObject {
         inner.addSubview(compactHost)
         stackBack = StackBackView()
         compactHost.addSubview(stackBack)
-        compactCount = NSTextField(labelWithString: "")
+        compactCount = pillLabel()
         compactCount.font = .monospacedDigitSystemFont(ofSize: 11, weight: .bold)
         compactCount.textColor = .white
         compactCount.alignment = .center

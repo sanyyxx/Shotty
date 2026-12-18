@@ -396,7 +396,11 @@ Task { @MainActor in
             drawWindow(menu, radius: 22)
             drawMenuBar(shottyOpen: true)
         }, "hero.jpg")
-        save(frame(crop: cardV.insetBy(dx: -56, dy: -56), width: 760) {
+        // карточка прижата к углу экрана: сдвигаем кадр внутрь рабочего стола, чтобы не захватить пустоту за краем
+        var hc = cardV.insetBy(dx: -56, dy: -56)
+        hc.origin.x = min(max(hc.minX, V.minX), V.maxX - hc.width)
+        hc.origin.y = min(max(hc.minY, V.minY), V.maxY - hc.height)
+        save(frame(crop: hc, width: 760) {
             drawWindow(hw, shape: card, radius: 22)
         }, "history.jpg")
     }
