@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shotty — screenshots and screen recording for macOS</title>
+<meta name="description" content="A tiny, free, open-source Mac app for screenshots and screen recording. Clipboard first, floating history you can drag from, scrolling capture, annotation editor, Live Text, GIF and MP4.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shotty — screenshots without the friction">
+<meta property="og:description" content="A tiny, free, open-source Mac app for screenshots and screen recording, built for Liquid Glass.">
+<meta property="og:url" content="https://sanyyxx.github.io/Shotty/">
+<meta property="og:image" content="https://sanyyxx.github.io/Shotty/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --ink: #1d1d1f; --muted: #6e6e73; --soft: #86868b; --bg: #f5f5f7; --card: #fff;
+  --line: #d2d2d7; --accent: #0a5bd6; --accent-hover: #0846a6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+header { position: sticky; top: 0; z-index: 10; background: rgba(245,245,247,.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.06); }
+nav { display: flex; align-items: center; gap: 28px; padding: 12px 24px; max-width: 1120px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; }
+.brand img { width: 28px; height: 28px; }
+.links { display: flex; gap: 24px; flex: 1; font-size: 14px; }
+.links a, .gh { color: #424245; }
+.links a:hover, .gh:hover { color: var(--ink); }
+.gh { font-size: 14px; }
+
+.btn { display: inline-block; border-radius: 999px; font-weight: 600; transition: background .15s, transform .15s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.btn-secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn-secondary:hover { color: var(--ink); background: #fafafa; }
+.btn-sm { padding: 8px 16px; font-size: 14px; }
+.btn-lg { padding: 15px 28px; font-size: 17px; }
+.actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.hero { text-align: center; padding: 96px 24px 56px; }
+.hero .icon { width: 112px; height: 112px; }
+h1 { margin: 24px 0 0; font-size: clamp(44px, 7vw, 80px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
+.lead { margin: 22px auto 0; max-width: 620px; font-size: 21px; line-height: 1.45; color: var(--muted); }
+.hero .actions { margin-top: 34px; }
+.meta { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.shot { display: block; width: 100%; border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.18); }
+.hero-shot { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+section.block { padding: 120px 0 40px; }
+h2 { margin: 0; font-size: clamp(32px, 4.5vw, 52px); letter-spacing: -.03em; font-weight: 800; line-height: 1.1; }
+h2 .dim { color: var(--soft); }
+.center { text-align: center; }
+.sub { margin: 12px auto 0; max-width: 560px; font-size: 17px; line-height: 1.5; color: var(--muted); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.card { background: var(--card); border-radius: 20px; padding: 28px; }
+.card h3 { margin: 0; font-size: 19px; }
+.card p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.features { margin-top: 56px; }
+
+.how { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 80px 0; }
+.how .text { flex: 1 1 320px; min-width: 0; }
+.how .gif { flex: 1.6 1 480px; min-width: 0; border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.15); display: block; }
+.eyebrow { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+.how h2 { font-size: 40px; margin-top: 10px; }
+.how p.body { margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: var(--muted); }
+
+figure { margin: 0; background: var(--card); border-radius: 22px; padding: 16px; }
+figure img { display: block; width: 100%; border-radius: 12px; }
+figcaption { padding: 14px 6px 4px; font-size: 15px; font-weight: 600; }
+.figs { padding: 40px 0; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; }
+
+.keys { margin-top: 40px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.key { background: var(--card); border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between; font-size: 15px; }
+kbd { font-family: inherit; font-weight: 700; }
+
+.dark { padding: 40px 0; }
+.dark .card { background: var(--ink); color: #f5f5f7; padding: 36px; border-radius: 22px; }
+.dark .card h3 { font-size: 26px; letter-spacing: -.02em; }
+.dark .card p { font-size: 16px; line-height: 1.55; color: #a1a1a6; margin-top: 10px; }
+
+.install { max-width: 760px; margin: 0 auto; padding: 100px 24px 60px; text-align: center; }
+.install ol { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; text-align: left; counter-reset: step; }
+.install li { min-width: 0; background: var(--card); border-radius: 14px; padding: 18px 22px 18px 58px; font-size: 16px; line-height: 1.5; position: relative; counter-increment: step; }
+.install li::before { content: counter(step); position: absolute; left: 18px; top: 18px; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.install code { display: block; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg); padding: 10px 12px; border-radius: 8px; overflow-x: auto; white-space: nowrap; }
+.install .actions { margin-top: 32px; }
+
+footer { border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); padding: 32px 24px 48px; max-width: 1120px; margin: 0 auto; }
+footer span:last-child { display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .links { display: none; }
+  nav { gap: 16px; justify-content: space-between; }
+  .hero { padding-top: 64px; }
+  .lead { font-size: 18px; }
+  section.block { padding-top: 80px; }
+  .shot { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <a class="brand" href="#top"><img src="icon.png" alt="">Shotty</a>
+  <div class="links"><a href="#features">Features</a><a href="#shortcuts">Shortcuts</a><a href="#install">Install</a></div>
+  <a class="gh" href="https://github.com/sanyyxx/Shotty">GitHub</a>
+  <a class="btn btn-primary btn-sm" href="https://github.com/sanyyxx/Shotty/releases/latest">Download</a>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="icon" src="icon.png" alt="Shotty app icon">
+  <h1>Screenshots,<br>without the friction.</h1>
+  <p class="lead">A tiny native Mac app for screenshots and screen recording. Every capture goes straight to the clipboard and waits for you in a glass history card.</p>
+  <div class="actions">
+    <a class="btn btn-primary btn-lg" href="https://github.com/sanyyxx/Shotty/releases/latest">Download for Mac</a>
+    <a class="btn btn-secondary btn-lg" href="https://github.com/sanyyxx/Shotty">View on GitHub</a>
+  </div>
+  <p class="meta">Free and open source · v1.1.1 · macOS 15 or later · Apple Silicon and Intel · about 1 MB</p>
+</section>
+
+<div class="hero-shot">
+  <img class="shot" src="screenshots/hero.jpg" width="2400" height="1551" alt="Shotty menu and the floating history card on the macOS desktop">
+</div>
+
+<div class="wrap">
+<section class="block" id="features">
+  <h2 class="center">Everything a screenshot needs.<br><span class="dim">Nothing it doesn’t.</span></h2>
+  <div class="grid features">
+    <div class="card"><h3>Clipboard first</h3><p>Capture, paste. Saving a copy to a folder is optional.</p></div>
+    <div class="card"><h3>Floating history</h3><p>A glass card in the corner. Hover to expand, drag any shot into Telegram, Slack or Finder.</p></div>
+    <div class="card"><h3>Scrolling capture</h3><p>Scroll through a page and get one long image. Sticky headers are handled.</p></div>
+    <div class="card"><h3>Annotation editor</h3><p>Arrows, boxes, highlighter, blur, pen, text and numbered steps.</p></div>
+    <div class="card"><h3>Live Text</h3><p>Select text right on a screenshot, or copy all of it in one click.</p></div>
+    <div class="card"><h3>GIF and MP4</h3><p>Record an area. GIFs paste animated; MP4 goes up to 60 fps with sound.</p></div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="text">
+    <p class="eyebrow">How it works</p>
+    <h2>Capture. Hover. Drag.</h2>
+    <p class="body">Press ⌘⇧4 and select an area. The shot is already in your clipboard, and a card slides into the corner. Hover it to see your recent shots, then drag one wherever it needs to go.</p>
+  </div>
+  <img class="gif" src="screenshots/demo.gif" width="960" height="640" loading="lazy" alt="Demo: capture an area, the history card appears, the shot is dragged out to the desktop">
+</section>
+
+<section class="grid figs">
+  <figure><img src="screenshots/editor.jpg" width="1600" height="1287" loading="lazy" alt="Annotation editor with an arrow, a box, a step number and a blurred token"><figcaption>Annotation editor</figcaption></figure>
+  <figure><img src="screenshots/viewer.jpg" width="1600" height="1308" loading="lazy" alt="Viewer with Live Text highlighting the recognized text"><figcaption>Viewer with Live Text</figcaption></figure>
+</section>
+
+<section class="block" id="shortcuts" style="padding-top: 80px">
+  <h2 class="center" style="font-size: 40px">The shortcuts you already know.</h2>
+  <p class="sub center">Shotty can take over ⌘⇧3, ⌘⇧4 and ⌘⇧5 from macOS. Every shortcut can be changed in Settings.</p>
+  <div class="keys">
+    <div class="key"><span>Area</span><kbd>⌘⇧4</kbd></div>
+    <div class="key"><span>Full screen</span><kbd>⌘⇧3</kbd></div>
+    <div class="key"><span>Scrolling</span><kbd>⌘⇧5</kbd></div>
+    <div class="key"><span>Window</span><kbd>⌃⇧2</kbd></div>
+    <div class="key"><span>Record GIF</span><kbd>⌃⇧7</kbd></div>
+    <div class="key"><span>Record video</span><kbd>⌃⇧8</kbd></div>
+    <div class="key"><span>Recognize text</span><kbd>⌃⇧5</kbd></div>
+    <div class="key"><span>Pin last shot</span><kbd>⌃⇧6</kbd></div>
+    <div class="key"><span>History</span><kbd>⌃⇧H</kbd></div>
+  </div>
+</section>
+
+<section class="grid dark">
+  <div class="card"><h3>Private by design</h3><p>No network code at all. Your screenshots never leave your Mac.</p></div>
+  <div class="card"><h3>Native and light</h3><p>Pure Swift and AppKit. No Electron, no dependencies, universal binary.</p></div>
+  <div class="card"><h3>Open source</h3><p>MIT licensed. Read the code, file an issue, send a pull request.</p></div>
+</section>
+</div>
+
+<section class="install" id="install">
+  <h2 style="font-size: 40px">Get Shotty.</h2>
+  <ol>
+    <li>Download the .dmg and drag Shotty to Applications.</li>
+    <li>The app isn’t notarized yet: on first launch open System Settings → Privacy &amp; Security and click <b>Open Anyway</b>. Or run once in Terminal:<code>xattr -dr com.apple.quarantine /Applications/Shotty.app</code></li>
+    <li>Allow Screen &amp; System Audio Recording, relaunch, and press ⌘⇧4.</li>
+  </ol>
+  <div class="actions">
+    <a class="btn btn-primary btn-lg" href="https://github.com/sanyyxx/Shotty/releases/latest">Download for Mac</a>
+    <a class="btn btn-secondary btn-lg" href="https://github.com/sanyyxx/Shotty">Star on GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 sanyyxx · MIT License</span>
+  <span><a href="https://github.com/sanyyxx/Shotty">GitHub</a><a href="https://github.com/sanyyxx/Shotty/releases">Releases</a><a href="https://github.com/sanyyxx/Shotty/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/sanyyxx/Shotty/issues">Report an issue</a></span>
+</footer>
+
+</body>
+</html>
