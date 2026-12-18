@@ -51,16 +51,16 @@ enum Action: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .region: return "Скриншот области"
-        case .window: return "Скриншот окна"
-        case .fullscreen: return "Весь экран"
-        case .scrolling: return "Длинный скриншот (со скроллом)"
-        case .recordGif: return "Запись экрана в GIF"
-        case .recordVideo: return "Запись экрана в видео (MP4)"
-        case .ocr: return "Распознать текст с экрана"
-        case .editLast: return "Редактировать последний"
-        case .pinLast: return "Закрепить последний поверх окон"
-        case .toggleHistory: return "Показать / скрыть историю"
+        case .region: return L("Скриншот области")
+        case .window: return L("Скриншот окна")
+        case .fullscreen: return L("Весь экран")
+        case .scrolling: return L("Длинный скриншот (со скроллом)")
+        case .recordGif: return L("Запись экрана в GIF")
+        case .recordVideo: return L("Запись экрана в видео (MP4)")
+        case .ocr: return L("Распознать текст с экрана")
+        case .editLast: return L("Редактировать последний")
+        case .pinLast: return L("Закрепить последний поверх окон")
+        case .toggleHistory: return L("Показать / скрыть историю")
         }
     }
 

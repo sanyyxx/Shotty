@@ -30,9 +30,9 @@ final class HistoryStore {
         ThumbCache.warm(items)
     }
 
-    func newFileURL(prefix: String = "Скриншот", ext: String = "png") -> URL {
+    func newFileURL(prefix: String = L("Скриншот"), ext: String = "png") -> URL {
         let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd 'в' HH.mm.ss"
+        f.dateFormat = L("yyyy-MM-dd 'в' HH.mm.ss")
         var url = dir.appendingPathComponent("\(prefix) \(f.string(from: Date())).\(ext)")
         var n = 2
         while FileManager.default.fileExists(atPath: url.path) {
@@ -171,7 +171,7 @@ enum Capturer {
             HistoryPanel.shared.show(autoHide: true)
         }
         if let toast { Toast.show(toast) }
-        else if s.copyToClipboard && !s.showPanelOnCapture { Toast.show("Скопировано в буфер") }
+        else if s.copyToClipboard && !s.showPanelOnCapture { Toast.show(L("Скопировано в буфер")) }
     }
 
     static func uniqueURL(in dir: URL, name: String) -> URL {
@@ -226,12 +226,12 @@ enum Permission {
         if granted { return true }
         CGRequestScreenCaptureAccess()
         let a = NSAlert()
-        a.messageText = "Нужно разрешение «Запись экрана»"
-        a.informativeText = "Системные настройки → Конфиденциальность и безопасность → Запись экрана → включи Shotty " +
-            "(если он там уже есть — удали кнопкой «−» и добавь заново). Потом перезапусти Shotty."
-        a.addButton(withTitle: "Открыть настройки")
-        a.addButton(withTitle: "Перезапустить Shotty")
-        a.addButton(withTitle: "Отмена")
+        a.messageText = L("Нужно разрешение «Запись экрана»")
+        a.informativeText = L("Системные настройки → Конфиденциальность и безопасность → Запись экрана → включи Shotty ") +
+            L("(если он там уже есть — удали кнопкой «−» и добавь заново). Потом перезапусти Shotty.")
+        a.addButton(withTitle: L("Открыть настройки"))
+        a.addButton(withTitle: L("Перезапустить Shotty"))
+        a.addButton(withTitle: L("Отмена"))
         NSApp.activate(ignoringOtherApps: true)
         switch a.runModal() {
         case .alertFirstButtonReturn: openSettings()

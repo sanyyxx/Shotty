@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             CGRequestScreenCaptureAccess()
         }
         let hk = Settings.shared.hotKey(for: .region)?.displayString ?? ""
-        Toast.show("Shotty запущен · \(hk) — скриншот области", seconds: 2.5)
+        Toast.show(String(format: L("Shotty запущен · %@ — скриншот области"), hk), seconds: 2.5)
         decideSystemCombos()
         // Открыли руками (не автозапуск при входе) — показываем окно, чтобы было видно, что всё работает.
         if !launchedAsLoginItem() { SettingsWindowController.shared.show() }
@@ -36,11 +36,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             let a = NSAlert()
-            a.messageText = "Сделать Shotty главным для скриншотов?"
-            a.informativeText = "⌘⇧3 — весь экран, ⌘⇧4 — область, ⌘⇧5 — длинный скриншот.\n\n" +
-                "Системные сочетания снимков экрана будут выключены. Вернуть их можно в любой момент: Настройки Shotty → Горячие клавиши."
-            a.addButton(withTitle: "Да, ⌘⇧3 / 4 / 5")
-            a.addButton(withTitle: "Нет, оставить ⌃⇧")
+            a.messageText = L("Сделать Shotty главным для скриншотов?")
+            a.informativeText = L("⌘⇧3 — весь экран, ⌘⇧4 — область, ⌘⇧5 — длинный скриншот.\n\n") +
+                L("Системные сочетания снимков экрана будут выключены. Вернуть их можно в любой момент: Настройки Shotty → Горячие клавиши.")
+            a.addButton(withTitle: L("Да, ⌘⇧3 / 4 / 5"))
+            a.addButton(withTitle: L("Нет, оставить ⌃⇧"))
             NSApp.activate(ignoringOtherApps: true)
             if a.runModal() == .alertFirstButtonReturn {
                 SystemScreenshotShortcuts.setEnabled(false)
@@ -92,7 +92,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Log.w("hotkeys registered=\(items.count - HotKeyCenter.shared.failed.count) failed=\(HotKeyCenter.shared.failed.map { $0.rawValue })")
         if !HotKeyCenter.shared.failed.isEmpty {
             let names = HotKeyCenter.shared.failed.map { $0.title }.joined(separator: ", ")
-            Toast.show("Сочетание занято другой программой: \(names)", seconds: 3.5)
+            Toast.show(String(format: L("Сочетание занято другой программой: %@"), names), seconds: 3.5)
         }
     }
 
@@ -107,9 +107,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .recordVideo: GifRecorder.toggle(.mp4)
         case .ocr: OCR.captureAndRecognize()
         case .editLast:
-            if let u = HistoryStore.shared.items.first { EditorController.open(u) } else { Toast.show("История пуста") }
+            if let u = HistoryStore.shared.items.first { EditorController.open(u) } else { Toast.show(L("История пуста")) }
         case .pinLast:
-            if let u = HistoryStore.shared.items.first { PinWindow.pin(u) } else { Toast.show("История пуста") }
+            if let u = HistoryStore.shared.items.first { PinWindow.pin(u) } else { Toast.show(L("История пуста")) }
         case .toggleHistory: HistoryPanel.shared.toggle()
         }
     }
@@ -141,22 +141,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 item.keyEquivalent = ch.lowercased()
                 item.keyEquivalentModifierMask = hk.cocoaModifiers
             }
-            if a == .scrolling && ScrollSession.current != nil { item.title = "Закончить длинный скриншот" }
-            if (a == .recordGif || a == .recordVideo) && GifRecorder.current != nil { item.title = "Остановить запись" }
+            if a == .scrolling && ScrollSession.current != nil { item.title = L("Закончить длинный скриншот") }
+            if (a == .recordGif || a == .recordVideo) && GifRecorder.current != nil { item.title = L("Остановить запись") }
             menu.addItem(item)
             if a == .ocr { menu.addItem(.separator()) }
         }
         menu.addItem(.separator())
         let s = Settings.shared
-        menu.addItem(toggle("Сразу копировать в буфер", s.copyToClipboard, #selector(tCopy)))
-        menu.addItem(toggle("Показывать историю после снимка", s.showPanelOnCapture, #selector(tPanel)))
-        menu.addItem(toggle("Открывать редактор после снимка", s.openEditorAfterCapture, #selector(tEditor)))
-        menu.addItem(toggle("Сохранять копию в папку", s.saveToFolder, #selector(tSave)))
+        menu.addItem(toggle(L("Сразу копировать в буфер"), s.copyToClipboard, #selector(tCopy)))
+        menu.addItem(toggle(L("Показывать историю после снимка"), s.showPanelOnCapture, #selector(tPanel)))
+        menu.addItem(toggle(L("Открывать редактор после снимка"), s.openEditorAfterCapture, #selector(tEditor)))
+        menu.addItem(toggle(L("Сохранять копию в папку"), s.saveToFolder, #selector(tSave)))
         menu.addItem(.separator())
-        menu.addItem(plain("Открыть папку истории", #selector(openHistory)))
-        menu.addItem(plain("Настройки…", #selector(openSettings), key: ","))
+        menu.addItem(plain(L("Открыть папку истории"), #selector(openHistory)))
+        menu.addItem(plain(L("Настройки…"), #selector(openSettings), key: ","))
         menu.addItem(.separator())
-        menu.addItem(plain("Выйти из Shotty", #selector(quit), key: "q"))
+        menu.addItem(plain(L("Выйти из Shotty"), #selector(quit), key: "q"))
     }
 
     private func toggle(_ t: String, _ on: Bool, _ sel: Selector) -> NSMenuItem {

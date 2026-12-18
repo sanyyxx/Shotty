@@ -15,8 +15,8 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         if let c = current { c.stop(); return }
         guard ScrollSession.current == nil else { return }
         HistoryPanel.shared.hide()
-        let what = format == .gif ? "GIF" : "видео"
-        RegionSelector.select(hint: "Выдели область для записи \(what)", tint: .systemRed) { rect in
+        let what = format == .gif ? "GIF" : L("видео")
+        RegionSelector.select(hint: String(format: L("Выдели область для записи %@"), what), tint: .systemRed) { rect in
             guard let rect else { return }
             let r = GifRecorder(rect: rect, format: format)
             current = r
@@ -42,7 +42,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         self.rect = rect
         self.format = format
         movURL = format == .mp4
-            ? HistoryStore.shared.newFileURL(prefix: "Видео", ext: "mp4")
+            ? HistoryStore.shared.newFileURL(prefix: L("Видео"), ext: "mp4")
             : FileManager.default.temporaryDirectory.appendingPathComponent("shotty-rec-\(UUID().uuidString).mov")
         screen = NSScreen.screens.first { $0.frame.intersects(rect) } ?? NSScreen.main!
     }
@@ -56,7 +56,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
                 let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
                 let displayID = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
                 guard let display = content.displays.first(where: { $0.displayID == displayID }) ?? content.displays.first else {
-                    throw NSError(domain: "Shotty", code: 1, userInfo: [NSLocalizedDescriptionKey: "Экран не найден"])
+                    throw NSError(domain: "Shotty", code: 1, userInfo: [NSLocalizedDescriptionKey: L("Экран не найден")])
                 }
                 // Свои окна (рамку, кнопку «Стоп», тосты) в запись не пускаем.
                 let me = content.applications.filter { $0.processID == ProcessInfo.processInfo.processIdentifier }
@@ -110,7 +110,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         ticker?.invalidate()
         hideChrome()
         guard let stream else { GifRecorder.current = nil; return }
-        if format == .gif { Toast.show("Делаю GIF…", seconds: 30) }
+        if format == .gif { Toast.show(L("Делаю GIF…"), seconds: 30) }
         Task { @MainActor in
             try? await stream.stopCapture()
             // Подстраховка, если делегат не сообщит о завершении записи.
@@ -135,7 +135,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         ticker?.invalidate()
         hideChrome()
         GifRecorder.current = nil
-        Toast.show("Не удалось записать: \(error.localizedDescription)", seconds: 3.5)
+        Toast.show(String(format: L("Не удалось записать: %@"), error.localizedDescription), seconds: 3.5)
     }
 
     // MARK: делегаты
@@ -160,12 +160,12 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         let mov = movURL
         if format == .mp4 {
             GifRecorder.current = nil
-            guard FileManager.default.fileExists(atPath: mov.path) else { Toast.show("Видео не записалось"); return }
+            guard FileManager.default.fileExists(atPath: mov.path) else { Toast.show(L("Видео не записалось")); return }
             Log.w("video saved \(mov.lastPathComponent)")
-            Capturer.finish(mov, toast: "Видео сохранено")
+            Capturer.finish(mov, toast: L("Видео сохранено"))
             return
         }
-        let gif = HistoryStore.shared.newFileURL(prefix: "Запись", ext: "gif")
+        let gif = HistoryStore.shared.newFileURL(prefix: L("Запись"), ext: "gif")
         let fps = Double(Settings.shared.gifFPS)
         let maxW = CGFloat(Settings.shared.gifMaxWidth)
         Task.detached {
@@ -174,7 +174,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
                 try? FileManager.default.removeItem(at: mov)
                 await MainActor.run {
                     GifRecorder.current = nil
-                    Capturer.finish(gif, toast: Settings.shared.copyToClipboard ? "GIF готов и скопирован" : "GIF готов")
+                    Capturer.finish(gif, toast: Settings.shared.copyToClipboard ? L("GIF готов и скопирован") : L("GIF готов"))
                 }
             } catch {
                 await MainActor.run { GifRecorder.current = nil; self.fail(error) }
@@ -188,7 +188,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         let asset = AVURLAsset(url: mov)
         let duration = try await asset.load(.duration).seconds
         guard duration.isFinite, duration > 0 else {
-            throw NSError(domain: "Shotty", code: 2, userInfo: [NSLocalizedDescriptionKey: "Пустая запись"])
+            throw NSError(domain: "Shotty", code: 2, userInfo: [NSLocalizedDescriptionKey: L("Пустая запись")])
         }
         let gen = AVAssetImageGenerator(asset: asset)
         gen.appliesPreferredTrackTransform = true
@@ -200,7 +200,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         let n = max(1, Int(duration * fps))
         let times = (0..<n).map { CMTime(seconds: Double($0) / fps, preferredTimescale: 600) }
         guard let dest = CGImageDestinationCreateWithURL(gif as CFURL, UTType.gif.identifier as CFString, n, nil) else {
-            throw NSError(domain: "Shotty", code: 3, userInfo: [NSLocalizedDescriptionKey: "Не удалось создать GIF"])
+            throw NSError(domain: "Shotty", code: 3, userInfo: [NSLocalizedDescriptionKey: L("Не удалось создать GIF")])
         }
         CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
         let delay = 1 / fps
@@ -212,10 +212,10 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
             if let img = try? result.image { last = img }
             if let last { CGImageDestinationAddImage(dest, last, frameProps); added += 1 }
         }
-        guard let last else { throw NSError(domain: "Shotty", code: 4, userInfo: [NSLocalizedDescriptionKey: "Нет кадров"]) }
+        guard let last else { throw NSError(domain: "Shotty", code: 4, userInfo: [NSLocalizedDescriptionKey: L("Нет кадров")]) }
         while added < n { CGImageDestinationAddImage(dest, last, frameProps); added += 1 }
         guard CGImageDestinationFinalize(dest) else {
-            throw NSError(domain: "Shotty", code: 5, userInfo: [NSLocalizedDescriptionKey: "Не удалось сохранить GIF"])
+            throw NSError(domain: "Shotty", code: 5, userInfo: [NSLocalizedDescriptionKey: L("Не удалось сохранить GIF")])
         }
     }
 
@@ -261,7 +261,7 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
                                                  accessibilityDescription: nil)!
                 .withSymbolConfiguration(.init(pointSize: 13, weight: .semibold))!)
             snd.contentTintColor = .secondaryLabelColor
-            snd.toolTip = "Звук: настраивается в Настройках"
+            snd.toolTip = L("Звук: настраивается в Настройках")
             left.append(snd)
         }
 
@@ -285,8 +285,8 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
             b.heightAnchor.constraint(equalToConstant: 34).isActive = true
             return b
         }
-        let cancelB = round("xmark", "Отменить запись", #selector(cancelTapped), tint: nil)
-        let stopB = round("stop.fill", "Остановить и сохранить", #selector(stopTapped), tint: .systemRed)
+        let cancelB = round("xmark", L("Отменить запись"), #selector(cancelTapped), tint: nil)
+        let stopB = round("stop.fill", L("Остановить и сохранить"), #selector(stopTapped), tint: .systemRed)
 
         let sep = NSBox(); sep.boxType = .separator
         sep.translatesAutoresizingMaskIntoConstraints = false

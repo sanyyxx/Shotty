@@ -19,13 +19,13 @@ enum Tool: Int, CaseIterable {
     }
     var title: String {
         switch self {
-        case .arrow: return "Стрелка (A)"
-        case .rect: return "Рамка (R)"
-        case .highlight: return "Маркер (H)"
-        case .blur: return "Размытие (B)"
-        case .pen: return "Карандаш (P)"
-        case .text: return "Текст (T)"
-        case .counter: return "Номер шага (N)"
+        case .arrow: return L("Стрелка (A)")
+        case .rect: return L("Рамка (R)")
+        case .highlight: return L("Маркер (H)")
+        case .blur: return L("Размытие (B)")
+        case .pen: return L("Карандаш (P)")
+        case .text: return L("Текст (T)")
+        case .counter: return L("Номер шага (N)")
         }
     }
     var key: String {
@@ -331,7 +331,7 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         f.backgroundColor = NSColor.black.withAlphaComponent(0.25)
         f.isBordered = false
         f.focusRingType = .none
-        f.placeholderString = "Текст…"
+        f.placeholderString = L("Текст…")
         f.delegate = self
         f.target = self
         f.action = #selector(textEntered)
@@ -431,7 +431,7 @@ final class EditorController: NSObject, NSWindowDelegate {
     static func open(_ url: URL) {
         if url.pathExtension.lowercased() != "png" { NSWorkspace.shared.open(url); return }
         if let e = open.first(where: { $0.url == url }) { e.window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true); return }
-        guard let e = EditorController(url: url) else { Toast.show("Не удалось открыть картинку"); return }
+        guard let e = EditorController(url: url) else { Toast.show(L("Не удалось открыть картинку")); return }
         open.append(e)
         HistoryPanel.shared.hide()
         NSApp.activate(ignoringOtherApps: true)
@@ -455,7 +455,7 @@ final class EditorController: NSObject, NSWindowDelegate {
                           styleMask: [.titled, .closable, .resizable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: false)
         super.init()
         renderer = AnnotationRenderer(base: img, scale: scale)
-        window.title = "Редактор — " + url.deletingPathExtension().lastPathComponent
+        window.title = L("Редактор — ") + url.deletingPathExtension().lastPathComponent
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.minSize = NSSize(width: 780, height: 380)
@@ -495,7 +495,7 @@ final class EditorController: NSObject, NSWindowDelegate {
 
         let widthControl = NSSegmentedControl(labels: ["S", "M", "L"], trackingMode: .selectOne, target: self, action: #selector(widthChanged(_:)))
         widthControl.selectedSegment = 1
-        widthControl.setToolTip("Толщина линий и размер текста", forSegment: 0)
+        widthControl.setToolTip(L("Толщина линий и размер текста"), forSegment: 0)
 
         func sep() -> NSView {
             let v = NSBox(); v.boxType = .separator
@@ -526,12 +526,12 @@ final class EditorController: NSObject, NSWindowDelegate {
             b.toolTip = tip
             return b
         }
-        let undo = plain(nil, "arrow.uturn.backward", "Отменить (⌘Z)", #selector(undoAction))
-        let redo = plain(nil, "arrow.uturn.forward", "Повторить (⇧⌘Z)", #selector(redoAction))
-        let copy = plain("Копировать", "doc.on.doc", "Скопировать результат (⌘C)", #selector(copyAction))
-        let done = NSButton(title: "Готово", target: self, action: #selector(doneAction))
+        let undo = plain(nil, "arrow.uturn.backward", L("Отменить (⌘Z)"), #selector(undoAction))
+        let redo = plain(nil, "arrow.uturn.forward", L("Повторить (⇧⌘Z)"), #selector(redoAction))
+        let copy = plain(L("Копировать"), "doc.on.doc", L("Скопировать результат (⌘C)"), #selector(copyAction))
+        let done = NSButton(title: L("Готово"), target: self, action: #selector(doneAction))
         done.keyEquivalent = "\r"
-        done.toolTip = "Сохранить в историю и скопировать (Enter)"
+        done.toolTip = L("Сохранить в историю и скопировать (Enter)")
         if #available(macOS 26.0, *) { done.bezelStyle = .glass; done.bezelColor = .controlAccentColor } else { done.bezelStyle = .rounded }
         done.controlSize = .large
 
@@ -607,12 +607,12 @@ final class EditorController: NSObject, NSWindowDelegate {
         canvas.commitText()
         guard let r = renderer, let img = r.render(annotations) else { return }
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("shotty-edit.png")
-        if Capturer.writePNG(img, to: tmp, scale: r.s) { Clipboard.copyImage(at: tmp); Toast.show("Скопировано") }
+        if Capturer.writePNG(img, to: tmp, scale: r.s) { Clipboard.copyImage(at: tmp); Toast.show(L("Скопировано")) }
     }
 
     @discardableResult
     func save() -> Bool {
-        guard renderToFile() else { Toast.show("Не удалось сохранить"); return false }
+        guard renderToFile() else { Toast.show(L("Не удалось сохранить")); return false }
         saved = true
         window.isDocumentEdited = false
         HistoryStore.shared.add(url)
@@ -621,8 +621,8 @@ final class EditorController: NSObject, NSWindowDelegate {
 
     func done() {
         guard save() else { return }
-        if Settings.shared.copyToClipboard { Clipboard.copyImage(at: url); Toast.show("Сохранено и скопировано") }
-        else { Toast.show("Сохранено") }
+        if Settings.shared.copyToClipboard { Clipboard.copyImage(at: url); Toast.show(L("Сохранено и скопировано")) }
+        else { Toast.show(L("Сохранено")) }
         close()
     }
 
@@ -638,11 +638,11 @@ final class EditorController: NSObject, NSWindowDelegate {
         canvas.commitText()
         if window.isDocumentEdited {
             let a = NSAlert()
-            a.messageText = "Сохранить изменения?"
-            a.informativeText = "Пометки будут наложены на скриншот в истории."
-            a.addButton(withTitle: "Сохранить")
-            a.addButton(withTitle: "Не сохранять")
-            a.addButton(withTitle: "Отмена")
+            a.messageText = L("Сохранить изменения?")
+            a.informativeText = L("Пометки будут наложены на скриншот в истории.")
+            a.addButton(withTitle: L("Сохранить"))
+            a.addButton(withTitle: L("Не сохранять"))
+            a.addButton(withTitle: L("Отмена"))
             switch a.runModal() {
             case .alertFirstButtonReturn: guard save() else { return false }
             case .alertSecondButtonReturn: break

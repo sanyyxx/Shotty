@@ -166,7 +166,7 @@ final class HistoryPanel: NSObject {
 
         header = NSView()
         header.autoresizingMask = [.width, .minYMargin]
-        let title = NSTextField(labelWithString: "История")
+        let title = NSTextField(labelWithString: L("История"))
         title.font = .systemFont(ofSize: 15, weight: .bold)
         title.sizeToFit()
         title.frame.origin = NSPoint(x: 4, y: (28 - title.frame.height) / 2)
@@ -184,9 +184,9 @@ final class HistoryPanel: NSObject {
 
         header.frame = NSRect(x: pad, y: 0, width: width - pad * 2, height: 28)
         var x = width - pad * 2 - 28
-        for (sym, tip, sel) in [("xmark", "Скрыть", #selector(close)),
-                                ("folder", "Открыть папку истории", #selector(openFolder)),
-                                ("trash", "Очистить историю", #selector(clearAll))] {
+        for (sym, tip, sel) in [("xmark", L("Скрыть"), #selector(close)),
+                                ("folder", L("Открыть папку истории"), #selector(openFolder)),
+                                ("trash", L("Очистить историю"), #selector(clearAll))] {
             let b = glassIconButton(sym, tip, target: self, action: sel)
             b.frame.origin = NSPoint(x: x, y: 0)
             b.autoresizingMask = [.minXMargin]
@@ -358,9 +358,9 @@ final class HistoryPanel: NSObject {
     @objc private func openFolder() { NSWorkspace.shared.open(HistoryStore.shared.dir) }
     @objc private func clearAll() {
         let a = NSAlert()
-        a.messageText = "Очистить историю скриншотов?"
-        a.informativeText = "Файлы из истории будут удалены. Копии в твоей папке сохранения не трогаются."
-        a.addButton(withTitle: "Очистить"); a.addButton(withTitle: "Отмена")
+        a.messageText = L("Очистить историю скриншотов?")
+        a.informativeText = L("Файлы из истории будут удалены. Копии в твоей папке сохранения не трогаются.")
+        a.addButton(withTitle: L("Очистить")); a.addButton(withTitle: L("Отмена"))
         NSApp.activate(ignoringOtherApps: true)
         if a.runModal() == .alertFirstButtonReturn { HistoryStore.shared.clear(); hide() }
     }
@@ -417,7 +417,7 @@ final class HistoryPanel: NSObject {
             thumb.frame.origin = NSPoint(x: cpad, y: cpad)
             compactHost.addSubview(thumb)
         } else {
-            let l = NSTextField(labelWithString: "Пусто")
+            let l = NSTextField(labelWithString: L("Пусто"))
             l.textColor = .secondaryLabelColor
             l.alignment = .center
             l.frame = NSRect(x: 0, y: compactSize.height / 2 - 9, width: compactWidth, height: 18)
@@ -428,7 +428,7 @@ final class HistoryPanel: NSObject {
             compactCount.sizeToFit()
             let w = max(compactCount.frame.width + 10, 20)
             compactCount.frame = NSRect(x: compactWidth - cpad - w + 6, y: cpad + thumbH - 12, width: w, height: 18)
-            compactCount.toolTip = "Наведи, чтобы увидеть всю историю"
+            compactCount.toolTip = L("Наведи, чтобы увидеть всю историю")
             compactHost.addSubview(compactCount)
         }
     }
@@ -547,7 +547,7 @@ final class ThumbView: NSView, NSDraggingSource {
         imgH = compact ? min(max(width * px.height / max(px.width, 1), 64), 110)
                        : min(max(width * px.height / max(px.width, 1), 84), 180)
         super.init(frame: NSRect(x: 0, y: 0, width: width, height: imgH + (compact ? 0 : captionH + 6)))
-        toolTip = "Клик — открыть · Тащи — перенести файл"
+        toolTip = L("Клик — открыть · Тащи — перенести файл")
 
         // Кнопки быстрых действий, появляются при наведении.
         let isGif = ext != "png" // gif или видео — не редактируются
@@ -565,10 +565,10 @@ final class ThumbView: NSView, NSDraggingSource {
             return b
         }
         let stack = NSStackView(views: [
-            icon("doc.on.doc", "Копировать", #selector(copyAction)),
-            isGif ? icon("play.fill", "Открыть", #selector(openAction)) : icon("pencil", "Редактировать", #selector(editAction)),
-            isVideo ? icon("folder", "Показать в Finder", #selector(revealAction)) : icon("pin", "Закрепить поверх окон", #selector(pinAction)),
-            icon("trash", "Удалить", #selector(deleteAction)),
+            icon("doc.on.doc", L("Копировать"), #selector(copyAction)),
+            isGif ? icon("play.fill", L("Открыть"), #selector(openAction)) : icon("pencil", L("Редактировать"), #selector(editAction)),
+            isVideo ? icon("folder", L("Показать в Finder"), #selector(revealAction)) : icon("pin", L("Закрепить поверх окон"), #selector(pinAction)),
+            icon("trash", L("Удалить"), #selector(deleteAction)),
         ])
         stack.spacing = 2
         stack.edgeInsets = NSEdgeInsets(top: 0, left: 5, bottom: 0, right: 5)
@@ -712,22 +712,22 @@ final class ThumbView: NSView, NSDraggingSource {
             i.image = NSImage(systemSymbolName: sym, accessibilityDescription: nil)
             m.addItem(i)
         }
-        if !isGif { add("Редактировать (стрелки, размытие…)", "pencil.and.outline", #selector(editAction)) }
-        add("Открыть", "eye", #selector(openAction))
-        add("Копировать", "doc.on.doc", #selector(copyAction))
-        add(isVideo ? "Открыть в QuickTime" : "Открыть в Просмотре", "eye", #selector(openAction))
+        if !isGif { add(L("Редактировать (стрелки, размытие…)"), "pencil.and.outline", #selector(editAction)) }
+        add(L("Открыть"), "eye", #selector(openAction))
+        add(L("Копировать"), "doc.on.doc", #selector(copyAction))
+        add(isVideo ? L("Открыть в QuickTime") : L("Открыть в Просмотре"), "eye", #selector(openAction))
         if !isVideo {
-            add("Закрепить поверх окон", "pin", #selector(pinAction))
-            add("Распознать текст", "text.viewfinder", #selector(ocrAction))
+            add(L("Закрепить поверх окон"), "pin", #selector(pinAction))
+            add(L("Распознать текст"), "text.viewfinder", #selector(ocrAction))
         }
-        add("Показать в Finder", "folder", #selector(revealAction))
-        add("Сохранить как…", "square.and.arrow.down", #selector(saveAsAction))
+        add(L("Показать в Finder"), "folder", #selector(revealAction))
+        add(L("Сохранить как…"), "square.and.arrow.down", #selector(saveAsAction))
         m.addItem(.separator())
-        add("Удалить из истории", "trash", #selector(deleteAction))
+        add(L("Удалить из истории"), "trash", #selector(deleteAction))
         return m
     }
 
-    private func copyImage() { Clipboard.copyImage(at: url); showFlash("✓ Скопировано") }
+    private func copyImage() { Clipboard.copyImage(at: url); showFlash(L("✓ Скопировано")) }
     private func open() { ViewerController.show(url) }
 
     @objc private func copyAction() { copyImage() }

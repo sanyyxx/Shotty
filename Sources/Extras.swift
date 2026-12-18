@@ -14,11 +14,15 @@ enum Toast {
         var t = raw.trimmingCharacters(in: .whitespaces)
         if t.hasPrefix("✓") { t = String(t.dropFirst()).trimmingCharacters(in: .whitespaces); return (.success, t) }
         let low = t.lowercased()
-        if low.hasPrefix("не удалось") || low.contains("не записалось") || low.contains("не пропускает") || low.contains("занято") || low.contains("не найден") {
+        let errors = ["не удалось", "не записалось", "не пропускает", "занято", "не найден",
+                      "couldn't", "wasn't", "blocks", "taken by", "no text found"]
+        if errors.contains(where: { low.contains($0) }) {
             return (.error, t)
         }
         if t.hasSuffix("…") { return (.progress, t) }
-        if low.contains("скопирован") || low.contains("сохранено") || low.contains("теперь у shotty") || low.contains("возвращены") { return (.success, t) }
+        let ok = ["скопирован", "сохранено", "сохранён", "теперь у shotty", "возвращены", "выдано",
+                  "copied", "saved", "ready", "now belong", "restored", "granted"]
+        if ok.contains(where: { low.contains($0) }) { return (.success, t) }
         return (.info, t)
     }
 
@@ -177,10 +181,10 @@ final class PinWindow: NSPanel, NSWindowDelegate {
             return b
         }
         let stack = NSStackView(views: [
-            btn("doc.on.doc", "Копировать (⌘C)", #selector(copyAction)),
-            btn("pencil", "Редактировать", #selector(editAction)),
-            btn("eye", "Открыть", #selector(openAction)),
-            btn("xmark", "Закрыть (Esc)", #selector(closeAction)),
+            btn("doc.on.doc", L("Копировать (⌘C)"), #selector(copyAction)),
+            btn("pencil", L("Редактировать"), #selector(editAction)),
+            btn("eye", L("Открыть"), #selector(openAction)),
+            btn("xmark", L("Закрыть (Esc)"), #selector(closeAction)),
         ])
         stack.spacing = 0
         stack.edgeInsets = NSEdgeInsets(top: 0, left: 4, bottom: 0, right: 4)
@@ -198,7 +202,7 @@ final class PinWindow: NSPanel, NSWindowDelegate {
         container.frame = NSRect(origin: .zero, size: size)
         container.autoresizingMask = [.width, .height]
         contentView = glass
-        v.toolTip = "Тащи — двигать · Колёсико — размер · ⌥+колёсико — прозрачность · Двойной клик / Esc — закрыть"
+        v.toolTip = L("Тащи — двигать · Колёсико — размер · ⌥+колёсико — прозрачность · Двойной клик / Esc — закрыть")
     }
 
     /// При растягивании за край держим пропорции снимка (рамка — сверху).
@@ -212,7 +216,7 @@ final class PinWindow: NSPanel, NSWindowDelegate {
     override func cancelOperation(_ sender: Any?) { closePin() }
     override func keyDown(with event: NSEvent) {
         if event.keyCode == 53 { closePin() }
-        else if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers == "c" { Clipboard.copyImage(at: url); Toast.show("Скопировано") }
+        else if event.modifierFlags.contains(.command), event.charactersIgnoringModifiers == "c" { Clipboard.copyImage(at: url); Toast.show(L("Скопировано")) }
         else { super.keyDown(with: event) }
     }
 
@@ -235,14 +239,14 @@ final class PinWindow: NSPanel, NSWindowDelegate {
 
     fileprivate func menu() -> NSMenu {
         let m = NSMenu()
-        let c = NSMenuItem(title: "Копировать", action: #selector(copyAction), keyEquivalent: ""); c.target = self
-        let o = NSMenuItem(title: "Открыть", action: #selector(openAction), keyEquivalent: ""); o.target = self
-        let e = NSMenuItem(title: "Редактировать", action: #selector(editAction), keyEquivalent: ""); e.target = self
-        let x = NSMenuItem(title: "Закрыть", action: #selector(closeAction), keyEquivalent: ""); x.target = self
+        let c = NSMenuItem(title: L("Копировать"), action: #selector(copyAction), keyEquivalent: ""); c.target = self
+        let o = NSMenuItem(title: L("Открыть"), action: #selector(openAction), keyEquivalent: ""); o.target = self
+        let e = NSMenuItem(title: L("Редактировать"), action: #selector(editAction), keyEquivalent: ""); e.target = self
+        let x = NSMenuItem(title: L("Закрыть"), action: #selector(closeAction), keyEquivalent: ""); x.target = self
         [c, o, e, .separator(), x].forEach(m.addItem)
         return m
     }
-    @objc private func copyAction() { Clipboard.copyImage(at: url); Toast.show("✓ Скопировано") }
+    @objc private func copyAction() { Clipboard.copyImage(at: url); Toast.show(L("✓ Скопировано")) }
     @objc private func openAction() { ViewerController.show(url) }
     @objc private func editAction() { EditorController.open(url) }
     @objc private func closeAction() { closePin() }
@@ -314,10 +318,10 @@ enum OCR {
             }.compactMap { $0.topCandidates(1).first?.string }
             let text = lines.joined(separator: "\n")
             DispatchQueue.main.async {
-                if text.isEmpty { Toast.show("Текст не найден"); return }
+                if text.isEmpty { Toast.show(L("Текст не найден")); return }
                 Clipboard.copyText(text)
                 let preview = text.replacingOccurrences(of: "\n", with: " ")
-                Toast.show("Текст скопирован: " + (preview.count > 60 ? String(preview.prefix(60)) + "…" : preview), seconds: 2.5)
+                Toast.show(L("Текст скопирован: ") + (preview.count > 60 ? String(preview.prefix(60)) + "…" : preview), seconds: 2.5)
             }
         }
     }

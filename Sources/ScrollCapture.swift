@@ -57,7 +57,7 @@ final class SelectionView: NSView {
         esc.layer?.borderColor = NSColor.secondaryLabelColor.withAlphaComponent(0.5).cgColor
         esc.translatesAutoresizingMaskIntoConstraints = false
         esc.widthAnchor.constraint(equalToConstant: 34).isActive = true
-        let cancel = NSTextField(labelWithString: "отмена")
+        let cancel = NSTextField(labelWithString: L("отмена"))
         cancel.font = .systemFont(ofSize: 12, weight: .medium)
         cancel.textColor = .secondaryLabelColor
         let stack = NSStackView(views: [icon, text, esc, cancel])
@@ -294,7 +294,7 @@ final class ScrollSession {
     static func toggle() {
         if let c = current { c.finish(); return }
         HistoryPanel.shared.hide()
-        RegionSelector.select(hint: "Выдели область, которую будешь прокручивать", tint: .systemBlue) { rect in
+        RegionSelector.select(hint: L("Выдели область, которую будешь прокручивать"), tint: .systemBlue) { rect in
             guard let rect else { return }
             let s = ScrollSession(rect: rect)
             current = s
@@ -345,13 +345,13 @@ final class ScrollSession {
 
     private func update(_ r: Stitcher.Result, height: Int) {
         guard running else { return }
-        let h = "высота \(Int(CGFloat(height) / scale)) pt"
+        let h = String(format: L("высота %@ pt"), "\(Int(CGFloat(height) / scale))")
         switch r {
-        case .first: status.stringValue = "Крути вниз колёсиком (не спеша)  ·  " + h
+        case .first: status.stringValue = L("Крути вниз колёсиком (не спеша)  ·  ") + h
         case .same: break
-        case .appended: frames += 1; status.stringValue = "Склеено кадров: \(frames)  ·  " + h
-        case .noMatch: status.stringValue = "⚠️ Слишком быстро — прокрути чуть назад  ·  " + h
-        case .full: status.stringValue = "Достигнут максимум высоты — жми «Готово»"
+        case .appended: frames += 1; status.stringValue = String(format: L("Склеено кадров: %@  ·  "), "\(frames)") + h
+        case .noMatch: status.stringValue = L("⚠️ Слишком быстро — прокрути чуть назад  ·  ") + h
+        case .full: status.stringValue = L("Достигнут максимум высоты — жми «Готово»")
         }
     }
 
@@ -385,14 +385,14 @@ final class ScrollSession {
         let bg = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: w, height: h))
         bg.material = .hudWindow; bg.state = .active
         bg.wantsLayer = true; bg.layer?.cornerRadius = 12
-        status = NSTextField(labelWithString: "Начинаю…")
+        status = NSTextField(labelWithString: L("Начинаю…"))
         status.font = .systemFont(ofSize: 12, weight: .medium)
         status.lineBreakMode = .byTruncatingTail
         status.frame = NSRect(x: 14, y: 13, width: w - 200, height: 18)
-        let done = NSButton(title: "Готово", target: self, action: #selector(doneTapped))
+        let done = NSButton(title: L("Готово"), target: self, action: #selector(doneTapped))
         done.bezelStyle = .rounded; done.keyEquivalent = "\r"
         done.frame = NSRect(x: w - 96, y: 8, width: 86, height: 28)
-        let cancel = NSButton(title: "Отмена", target: self, action: #selector(cancelTapped))
+        let cancel = NSButton(title: L("Отмена"), target: self, action: #selector(cancelTapped))
         cancel.bezelStyle = .rounded
         cancel.frame = NSRect(x: w - 184, y: 8, width: 86, height: 28)
         [status, cancel, done].forEach { bg.addSubview($0!) }
@@ -412,18 +412,18 @@ final class ScrollSession {
 
     func finish() {
         stop()
-        status.stringValue = "Склеиваю…"
+        status.stringValue = L("Склеиваю…")
         DispatchQueue.global(qos: .userInitiated).async { [self] in
             loopDone.wait()
-            let url = HistoryStore.shared.newFileURL(prefix: "Длинный скриншот")
+            let url = HistoryStore.shared.newFileURL(prefix: L("Длинный скриншот"))
             var ok = false
             if let img = stitcher.makeImage() { ok = Capturer.writePNG(img, to: url, scale: scale) }
             DispatchQueue.main.async {
                 ScrollSession.current = nil
                 if ok {
-                    Capturer.finish(url, toast: Settings.shared.copyToClipboard ? "Длинный скриншот скопирован" : "Длинный скриншот сохранён")
+                    Capturer.finish(url, toast: Settings.shared.copyToClipboard ? L("Длинный скриншот скопирован") : L("Длинный скриншот сохранён"))
                 } else {
-                    Toast.show("Не удалось снять — проверь разрешение «Запись экрана»")
+                    Toast.show(L("Не удалось снять — проверь разрешение «Запись экрана»"))
                 }
             }
         }

@@ -95,9 +95,9 @@ final class MenuPanel {
         title.font = .systemFont(ofSize: 15, weight: .bold)
         title.frame = NSRect(x: pad + 6, y: y + 6, width: 150, height: 20)
         root.addSubview(title)
-        let quit = glassIconButton("power", "Выйти из Shotty", size: 28, pointSize: 12, target: self, action: #selector(quitApp))
-        let gear = glassIconButton("gearshape", "Настройки", size: 28, pointSize: 12, target: self, action: #selector(openSettings))
-        let folder = glassIconButton("folder", "Открыть папку истории", size: 28, pointSize: 12, target: self, action: #selector(openFolder))
+        let quit = glassIconButton("power", L("Выйти из Shotty"), size: 28, pointSize: 12, target: self, action: #selector(quitApp))
+        let gear = glassIconButton("gearshape", L("Настройки"), size: 28, pointSize: 12, target: self, action: #selector(openSettings))
+        let folder = glassIconButton("folder", L("Открыть папку истории"), size: 28, pointSize: 12, target: self, action: #selector(openFolder))
         for (i, b) in [quit, gear, folder].enumerated() {
             b.frame.origin = NSPoint(x: width - pad - 28 - CGFloat(i) * 34, y: y + 2)
             root.addSubview(b)
@@ -105,14 +105,14 @@ final class MenuPanel {
         y += 40
 
         // --- плитки основных действий 3×2
-        let main: [(Action, String)] = [(.region, "Область"), (.window, "Окно"), (.fullscreen, "Весь экран"),
-                                        (.scrolling, "Длинный"), (.recordGif, "GIF"), (.recordVideo, "Видео")]
+        let main: [(Action, String)] = [(.region, L("Область")), (.window, L("Окно")), (.fullscreen, L("Весь экран")),
+                                        (.scrolling, L("Длинный")), (.recordGif, "GIF"), (.recordVideo, L("Видео"))]
         let gap: CGFloat = 8
         let tw = ((inner - gap * 2) / 3).rounded(.down), th: CGFloat = 86
         for (i, (a, name)) in main.enumerated() {
             var label = name
-            if a == .scrolling && ScrollSession.current != nil { label = "Готово" }
-            if (a == .recordGif || a == .recordVideo) && GifRecorder.current != nil { label = "Стоп" }
+            if a == .scrolling && ScrollSession.current != nil { label = L("Готово") }
+            if (a == .recordGif || a == .recordVideo) && GifRecorder.current != nil { label = L("Стоп") }
             let t = TileView(frame: NSRect(x: pad + CGFloat(i % 3) * (tw + gap), y: y + CGFloat(i / 3) * (th + gap), width: tw, height: th),
                              symbol: a.symbol, title: label, hotkey: hotkey(a), tint: Self.tints[a] ?? .controlAccentColor)
             t.onClick = { [weak self] in self?.run(a) }
@@ -121,8 +121,8 @@ final class MenuPanel {
         y += th * 2 + gap + 10
 
         // --- остальные действия списком
-        let short: [Action: String] = [.ocr: "Распознать текст", .editLast: "Редактировать последний",
-                                       .pinLast: "Закрепить последний", .toggleHistory: "История"]
+        let short: [Action: String] = [.ocr: L("Распознать текст"), .editLast: L("Редактировать последний"),
+                                       .pinLast: L("Закрепить последний"), .toggleHistory: L("История")]
         for a in [Action.ocr, .editLast, .pinLast, .toggleHistory] {
             let r = RowView(frame: NSRect(x: pad, y: y, width: inner, height: 32), symbol: a.symbol, title: short[a] ?? a.title,
                             trailing: hotkey(a), tint: Self.tints[a] ?? .controlAccentColor)
@@ -135,7 +135,7 @@ final class MenuPanel {
         let recent = Array(HistoryStore.shared.items.prefix(4))
         if !recent.isEmpty {
             y += 6; root.addSubview(separator(y, pad)); y += 10
-            let h = sectionTitle("Последние", y, pad); root.addSubview(h); y += 22
+            let h = sectionTitle(L("Последние"), y, pad); root.addSubview(h); y += 22
             let tw2 = ((inner - gap * 3) / 4).rounded(.down), th2: CGFloat = 58
             for (i, u) in recent.enumerated() {
                 let v = RecentView(frame: NSRect(x: pad + CGFloat(i) * (tw2 + gap), y: y, width: tw2, height: th2), url: u)
@@ -149,10 +149,10 @@ final class MenuPanel {
         y += 6; root.addSubview(separator(y, pad)); y += 8
         let s = Settings.shared
         let toggles: [(String, Bool, (Bool) -> Void)] = [
-            ("Сразу копировать в буфер", s.copyToClipboard, { Settings.shared.copyToClipboard = $0 }),
-            ("Показывать историю после снимка", s.showPanelOnCapture, { Settings.shared.showPanelOnCapture = $0 }),
-            ("Открывать редактор после снимка", s.openEditorAfterCapture, { Settings.shared.openEditorAfterCapture = $0 }),
-            ("Сохранять копию в папку", s.saveToFolder, { Settings.shared.saveToFolder = $0 }),
+            (L("Сразу копировать в буфер"), s.copyToClipboard, { Settings.shared.copyToClipboard = $0 }),
+            (L("Показывать историю после снимка"), s.showPanelOnCapture, { Settings.shared.showPanelOnCapture = $0 }),
+            (L("Открывать редактор после снимка"), s.openEditorAfterCapture, { Settings.shared.openEditorAfterCapture = $0 }),
+            (L("Сохранять копию в папку"), s.saveToFolder, { Settings.shared.saveToFolder = $0 }),
         ]
         for (t, on, set) in toggles {
             let r = ToggleRow(frame: NSRect(x: pad, y: y, width: inner, height: 30), title: t, on: on, set: set)
@@ -307,7 +307,7 @@ final class RecentView: HoverControl {
             l.frame = NSRect(x: 6, y: frame.height - l.frame.height - 6, width: l.frame.width + 6, height: l.frame.height)
             addSubview(l)
         }
-        toolTip = "Открыть"
+        toolTip = L("Открыть")
     }
     required init?(coder: NSCoder) { fatalError() }
 }

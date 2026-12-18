@@ -94,9 +94,9 @@ final class ViewerController: NSWindowController, NSWindowDelegate {
             b.contentTintColor = .labelColor
             return b
         }
-        let copy = button("Копировать", "doc.on.doc", #selector(copyImage))
+        let copy = button(L("Копировать"), "doc.on.doc", #selector(copyImage))
         copy.keyEquivalent = "c"; copy.keyEquivalentModifierMask = .command
-        let tb = button("Копировать текст", "text.viewfinder", #selector(copyText))
+        let tb = button(L("Копировать текст"), "text.viewfinder", #selector(copyText))
         textButton.title = tb.title; textButton.image = tb.image
         textButton.imagePosition = .imageLeading; textButton.isBordered = false
         textButton.font = tb.font; textButton.contentTintColor = .labelColor
@@ -111,13 +111,13 @@ final class ViewerController: NSWindowController, NSWindowDelegate {
         }
         let stack = NSStackView(views: [
             copy, textButton, sep(),
-            button("Редактировать", "pencil", #selector(edit)),
-            button("Закрепить", "pin", #selector(pin)),
+            button(L("Редактировать"), "pencil", #selector(edit)),
+            button(L("Закрепить"), "pin", #selector(pin)),
         ])
         stack.spacing = 18
         stack.edgeInsets = NSEdgeInsets(top: 0, left: 20, bottom: 0, right: 20)
         stack.frame.size = NSSize(width: stack.fittingSize.width, height: 42)
-        textButton.title = "Ищу текст…"
+        textButton.title = L("Ищу текст…")
         let bar = makeGlass(cornerRadius: 21, content: stack)
         bar.frame.size = stack.frame.size
         stack.frame = bar.bounds
@@ -135,7 +135,7 @@ final class ViewerController: NSWindowController, NSWindowDelegate {
     }
 
     private func analyze() {
-        guard ImageAnalyzer.isSupported else { textButton.title = "Текст недоступен"; return }
+        guard ImageAnalyzer.isSupported else { textButton.title = L("Текст недоступен"); return }
         let img = image
         Task { @MainActor in
             do {
@@ -144,11 +144,11 @@ final class ViewerController: NSWindowController, NSWindowDelegate {
                 self.analysis = a
                 self.overlay.analysis = a
                 let has = !a.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                self.textButton.title = has ? "Копировать текст" : "Текста нет"
+                self.textButton.title = has ? L("Копировать текст") : L("Текста нет")
                 self.textButton.isEnabled = has
             } catch {
                 Log.w("viewer analyze failed: \(error)")
-                self.textButton.title = "Текст недоступен"
+                self.textButton.title = L("Текст недоступен")
             }
         }
     }
@@ -158,17 +158,17 @@ final class ViewerController: NSWindowController, NSWindowDelegate {
         if overlay.hasActiveTextSelection, !overlay.selectedText.isEmpty {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(overlay.selectedText, forType: .string)
-            Toast.show("✓ Текст скопирован")
+            Toast.show(L("✓ Текст скопирован"))
             return
         }
         Clipboard.copyImage(at: url)
-        Toast.show("✓ Снимок скопирован")
+        Toast.show(L("✓ Снимок скопирован"))
     }
     @objc private func copyText() {
         guard let t = analysis?.transcript, !t.isEmpty else { return }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(t, forType: .string)
-        Toast.show("✓ Весь текст скопирован")
+        Toast.show(L("✓ Весь текст скопирован"))
     }
     @objc private func edit() { close(); EditorController.open(url) }
     @objc private func pin() { PinWindow.pin(url) }

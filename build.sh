@@ -30,8 +30,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>© 2026 sanyyxx · MIT License</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSMicrophoneUsageDescription</key><string>Shotty записывает звук с микрофона в видео, если ты это включил.</string>
-  <key>NSScreenCaptureUsageDescription</key><string>Shotty делает скриншоты экрана.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Shotty records your microphone into videos when you turn it on.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Shotty takes screenshots and records your screen.</string>
 </dict></plist>
 PLIST
 # Подпись: Developer ID / Apple Development из Связки ключей, если есть; иначе ad-hoc.

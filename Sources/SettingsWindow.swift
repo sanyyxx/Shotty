@@ -23,7 +23,7 @@ final class HotKeyRecorder: NSButton {
     override var acceptsFirstResponder: Bool { true }
 
     private func updateTitle() {
-        title = recording ? "Нажми сочетание…" : (hotKey?.displayString ?? "— нет —")
+        title = recording ? L("Нажми сочетание…") : (hotKey?.displayString ?? L("— нет —"))
     }
 
     @objc private func clicked() {
@@ -63,7 +63,7 @@ final class HotKeyRecorder: NSButton {
         let candidate = HotKey(keyCode: UInt32(code), modifiers: mods)
         if candidate.isBlockedBySystem {
             NSSound.beep()
-            Toast.show("macOS не пропускает сочетания только с ⌥ — добавь ⌘ или ⌃")
+            Toast.show(L("macOS не пропускает сочетания только с ⌥ — добавь ⌘ или ⌃"))
             return
         }
         hotKey = candidate
@@ -256,7 +256,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         let s = Settings.shared
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: contentWidth + 48, height: 600),
                          styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
-        w.title = "Настройки Shotty"
+        w.title = L("Настройки Shotty")
         w.titleVisibility = .hidden
         w.titlebarAppearsTransparent = true
         w.isMovableByWindowBackground = true
@@ -269,7 +269,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         icon.widthAnchor.constraint(equalToConstant: 52).isActive = true
         icon.heightAnchor.constraint(equalToConstant: 52).isActive = true
         let name = label("Shotty", size: 20, weight: .bold)
-        let sub = label("Живёт в строке меню · скриншоты, GIF и видео", size: 12, color: .secondaryLabelColor)
+        let sub = label(L("Живёт в строке меню · скриншоты, GIF и видео"), size: 12, color: .secondaryLabelColor)
         let titles = NSStackView(views: [name, sub]); titles.orientation = .vertical; titles.alignment = .leading; titles.spacing = 2
         let spacer = NSView(); spacer.setContentHuggingPriority(.init(1), for: .horizontal)
         let header = NSStackView(views: [icon, titles, spacer, permissionView()])
@@ -277,7 +277,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         header.alignment = .centerY
         header.spacing = 12
 
-        tabs = NSSegmentedControl(labels: ["Основное", "Запись", "Горячие клавиши"], trackingMode: .selectOne,
+        tabs = NSSegmentedControl(labels: [L("Основное"), L("Запись"), L("Горячие клавиши")], trackingMode: .selectOne,
                                   target: self, action: #selector(tabChanged(_:)))
         tabs.segmentDistribution = .fillEqually
         tabs.controlSize = .large
@@ -286,52 +286,55 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         folderLabel = label((s.saveFolder.path as NSString).abbreviatingWithTildeInPath, size: 12, color: .secondaryLabelColor)
         folderLabel.lineBreakMode = .byTruncatingMiddle
         folderLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 170).isActive = true
-        let choose = NSButton(title: "Выбрать…", target: self, action: #selector(chooseFolder))
+        let choose = NSButton(title: L("Выбрать…"), target: self, action: #selector(chooseFolder))
         choose.controlSize = .small
         if #available(macOS 26.0, *) { choose.bezelStyle = .glass }
         let folderCtl = NSStackView(views: [folderLabel, choose]); folderCtl.spacing = 8
 
         let general = page([
-            group("После снимка", [
-                row("Копировать в буфер обмена", icon: "doc.on.clipboard", tint: .systemBlue, toggle(s.copyToClipboard, #selector(tCopy(_:)))),
-                row("Показывать историю в углу", "Карточка справа внизу, раскрывается при наведении",
+            group(L("После снимка"), [
+                row(L("Копировать в буфер обмена"), icon: "doc.on.clipboard", tint: .systemBlue, toggle(s.copyToClipboard, #selector(tCopy(_:)))),
+                row(L("Показывать историю в углу"), L("Карточка справа внизу, раскрывается при наведении"),
                     icon: "photo.stack", tint: .systemIndigo, toggle(s.showPanelOnCapture, #selector(tPanel(_:)))),
-                row("Сразу открывать редактор", "Вместо карточки истории", icon: "pencil.tip.crop.circle", tint: .systemOrange,
+                row(L("Сразу открывать редактор"), L("Вместо карточки истории"), icon: "pencil.tip.crop.circle", tint: .systemOrange,
                     toggle(s.openEditorAfterCapture, #selector(tEditor(_:)))),
-                row("Звук затвора", icon: "speaker.wave.2.fill", tint: .systemPink, toggle(s.playSound, #selector(tSound(_:)))),
-                row("Тень у скриншота окна", icon: "macwindow", tint: .systemGray, toggle(s.windowShadow, #selector(tShadow(_:)))),
+                row(L("Звук затвора"), icon: "speaker.wave.2.fill", tint: .systemPink, toggle(s.playSound, #selector(tSound(_:)))),
+                row(L("Тень у скриншота окна"), icon: "macwindow", tint: .systemGray, toggle(s.windowShadow, #selector(tShadow(_:)))),
             ]),
-            group("Сохранение", [
-                row("Сохранять копию в папку", icon: "folder.fill", tint: .systemCyan, toggle(s.saveToFolder, #selector(tSave(_:)))),
-                row("Папка", icon: "externaldrive.fill", tint: .systemTeal, folderCtl),
-                row("Хранить в истории", icon: "clock.arrow.circlepath", tint: .systemPurple,
-                    popup([10, 20, 30, 50, 100, 200].map { ("\($0) шт.", $0) }, selected: s.historyLimit, fallback: 30, #selector(limitChanged(_:)))),
-                row("Прятать карточку через", icon: "timer", tint: .systemMint,
-                    popup([3, 6, 10, 20, 60].map { ("\($0) сек", $0) }, selected: Int(s.panelAutoHideSeconds), fallback: 3, #selector(hideChanged(_:)))),
+            group(L("Сохранение"), [
+                row(L("Сохранять копию в папку"), icon: "folder.fill", tint: .systemCyan, toggle(s.saveToFolder, #selector(tSave(_:)))),
+                row(L("Папка"), icon: "externaldrive.fill", tint: .systemTeal, folderCtl),
+                row(L("Хранить в истории"), icon: "clock.arrow.circlepath", tint: .systemPurple,
+                    popup([10, 20, 30, 50, 100, 200].map { (String(format: L("%@ шт."), "\($0)"), $0) }, selected: s.historyLimit, fallback: 30, #selector(limitChanged(_:)))),
+                row(L("Прятать карточку через"), icon: "timer", tint: .systemMint,
+                    popup([3, 6, 10, 20, 60].map { (String(format: L("%@ сек"), "\($0)"), $0) }, selected: Int(s.panelAutoHideSeconds), fallback: 3, #selector(hideChanged(_:)))),
             ]),
             group(nil, [
-                row("Значок в строке меню", icon: "menubar.rectangle", tint: .systemBlue,
+                row(L("Язык"), L("Shotty перезапустится"), icon: "globe", tint: .systemCyan,
+                    popup(Lang.allCases.enumerated().map { ($1.title, $0) },
+                          selected: Lang.allCases.firstIndex(of: Lang.current) ?? 0, fallback: 0, #selector(languageChanged(_:)))),
+                row(L("Значок в строке меню"), icon: "menubar.rectangle", tint: .systemBlue,
                     toggle(s.showMenuBarIcon, #selector(tMenuBar(_:)))),
-                row("Запускать при входе в систему", icon: "power", tint: .systemGreen,
+                row(L("Запускать при входе в систему"), icon: "power", tint: .systemGreen,
                     toggle(SMAppService.mainApp.status == .enabled, #selector(tLogin(_:)))),
-            ], footer: "Без значка Shotty работает по горячим клавишам. Чтобы открыть настройки, запусти Shotty ещё раз из «Программ» или Spotlight."),
+            ], footer: L("Без значка Shotty работает по горячим клавишам. Чтобы открыть настройки, запусти Shotty ещё раз из «Программ» или Spotlight.")),
         ])
 
         // --- вкладка «Запись» ---
         let record = page([
             group("GIF", [
-                row("Кадров в секунду", "Больше — плавнее, но тяжелее файл", icon: "film.stack", tint: .systemOrange,
-                    popup([10, 15, 20, 30].map { ("\($0) к/с", $0) }, selected: s.gifFPS, fallback: 15, #selector(fpsChanged(_:)))),
-                row("Ширина", icon: "arrow.left.and.right", tint: .systemYellow,
-                    popup([480, 640, 800, 1000, 1280, 0].map { ($0 == 0 ? "исходная" : "\($0) px", $0) },
+                row(L("Кадров в секунду"), L("Больше — плавнее, но тяжелее файл"), icon: "film.stack", tint: .systemOrange,
+                    popup([10, 15, 20, 30].map { (String(format: L("%@ к/с"), "\($0)"), $0) }, selected: s.gifFPS, fallback: 15, #selector(fpsChanged(_:)))),
+                row(L("Ширина"), icon: "arrow.left.and.right", tint: .systemYellow,
+                    popup([480, 640, 800, 1000, 1280, 0].map { ($0 == 0 ? L("исходная") : "\($0) px", $0) },
                           selected: s.gifMaxWidth, fallback: 800, #selector(gifWidthChanged(_:)))),
-            ], footer: "GIF до 2 минут. В буфер кладётся файлом — в Telegram и Slack вставляется с анимацией."),
-            group("Видео MP4", [
-                row("Звук системы", "То, что играет на Mac", icon: "speaker.wave.3.fill", tint: .systemBlue,
+            ], footer: L("GIF до 2 минут. В буфер кладётся файлом — в Telegram и Slack вставляется с анимацией.")),
+            group(L("Видео MP4"), [
+                row(L("Звук системы"), L("То, что играет на Mac"), icon: "speaker.wave.3.fill", tint: .systemBlue,
                     toggle(s.recordSystemAudio, #selector(tSysAudio(_:)))),
-                row("Микрофон", "macOS спросит разрешение при первом включении", icon: "mic.fill", tint: .systemRed,
+                row(L("Микрофон"), L("macOS спросит разрешение при первом включении"), icon: "mic.fill", tint: .systemRed,
                     toggle(s.recordMicrophone, #selector(tMic(_:)))),
-            ], footer: "60 кадров/с в разрешении Retina, H.264. Остановка — кнопкой «Стоп» или тем же сочетанием клавиш."),
+            ], footer: L("60 кадров/с в разрешении Retina, H.264. Остановка — кнопкой «Стоп» или тем же сочетанием клавиш.")),
         ])
 
         // --- вкладка «Горячие клавиши» ---
@@ -343,11 +346,11 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             recorders[a] = rec
             rec.onChange = { [weak self] hk in Settings.shared.setHotKey(hk, for: a); self?.onHotKeysChanged?() }
             rec.onRecordingChange = { [weak self] r in self?.onRecording?(r) }
-            let reset = NSButton(image: NSImage(systemSymbolName: "arrow.counterclockwise", accessibilityDescription: "Сбросить")!,
+            let reset = NSButton(image: NSImage(systemSymbolName: "arrow.counterclockwise", accessibilityDescription: L("Сбросить"))!,
                                  target: nil, action: nil)
             reset.isBordered = false
             reset.contentTintColor = .secondaryLabelColor
-            reset.toolTip = "Вернуть по умолчанию (\(a.defaultHotKey.displayString))"
+            reset.toolTip = String(format: L("Вернуть по умолчанию (%@)"), a.defaultHotKey.displayString)
             let handler = ResetHandler { [weak self, weak rec] in
                 Settings.shared.resetHotKey(for: a)
                 rec?.hotKey = a.defaultHotKey
@@ -359,12 +362,12 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             hkRows.append(row(a.title, icon: a.symbol, tint: tints[i % tints.count], ctl))
         }
         let keys = page([
-            group(nil, [row("Использовать ⌘⇧3 / ⌘⇧4 / ⌘⇧5", "Вместо системных снимков экрана (они выключатся)",
+            group(nil, [row(L("Использовать ⌘⇧3 / ⌘⇧4 / ⌘⇧5"), L("Вместо системных снимков экрана (они выключатся)"),
                             icon: "command", tint: .systemBlue,
                             toggle(Settings.shared.useSystemCombos == true, #selector(tSystemCombos(_:))))]),
-            group(nil, hkRows, footer: "Кликни по сочетанию и нажми новое. ⌫ — отключить, Esc — отмена. " +
-                  "Чтобы занять ⌘⇧3/4/5, сначала выключи их в Системных настройках → Клавиатура → Сочетания клавиш → Снимки экрана. " +
-                  "Сочетания только с ⌥ macOS не пропускает."),
+            group(nil, hkRows, footer: L("Кликни по сочетанию и нажми новое. ⌫ — отключить, Esc — отмена. ") +
+                  L("Чтобы занять ⌘⇧3/4/5, сначала выключи их в Системных настройках → Клавиатура → Сочетания клавиш → Снимки экрана. ") +
+                  L("Сочетания только с ⌥ macOS не пропускает.")),
         ])
 
         pages = [general, record, keys]
@@ -373,12 +376,12 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
 
         var rootViews: [NSView] = [header]
         if !Permission.granted {
-            let allow = NSButton(title: "Разрешить", target: self, action: #selector(openPerm))
-            let again = NSButton(title: "Перезапустить", target: self, action: #selector(relaunch))
+            let allow = NSButton(title: L("Разрешить"), target: self, action: #selector(openPerm))
+            let again = NSButton(title: L("Перезапустить"), target: self, action: #selector(relaunch))
             for b in [allow, again] { b.controlSize = .small; if #available(macOS 26.0, *) { b.bezelStyle = .glass } }
             let btns = NSStackView(views: [allow, again]); btns.spacing = 6
-            rootViews.append(group(nil, [row("Нет доступа к записи экрана",
-                "Включи Shotty в разделе «Запись экрана» и перезапусти",
+            rootViews.append(group(nil, [row(L("Нет доступа к записи экрана"),
+                L("Включи Shotty в разделе «Запись экрана» и перезапусти"),
                 icon: "exclamationmark.triangle.fill", tint: .systemOrange, btns)]))
         }
         rootViews += [tabs, pageHost]
@@ -410,8 +413,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         let dot = NSImageView(image: NSImage(systemSymbolName: ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill",
                                              accessibilityDescription: nil)!)
         dot.contentTintColor = ok ? .systemGreen : .systemOrange
-        let t = label(ok ? "Доступ есть" : "Нет доступа", size: 12, weight: .medium)
-        t.toolTip = ok ? "Разрешение «Запись экрана» выдано" : "Нужно разрешение «Запись экрана»"
+        let t = label(ok ? L("Доступ есть") : L("Нет доступа"), size: 12, weight: .medium)
+        t.toolTip = ok ? L("Разрешение «Запись экрана» выдано") : L("Нужно разрешение «Запись экрана»")
         let st = NSStackView(views: [dot, t])
         st.spacing = 6
         st.edgeInsets = NSEdgeInsets(top: 6, left: 10, bottom: 6, right: 12)
@@ -476,7 +479,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             recorders[a]?.hotKey = Settings.shared.hotKey(for: a)
         }
         onHotKeysChanged?()
-        Toast.show(on ? "⌘⇧3 / 4 / 5 теперь у Shotty" : "Системные снимки экрана возвращены")
+        Toast.show(on ? L("⌘⇧3 / 4 / 5 теперь у Shotty") : L("Системные снимки экрана возвращены"))
     }
     @objc private func tSysAudio(_ b: NSSwitch) { Settings.shared.recordSystemAudio = b.state == .on }
     @objc private func tMic(_ b: NSSwitch) {
@@ -496,7 +499,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             if b.state == .on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
         } catch {
             b.state = b.state == .on ? .off : .on
-            let a = NSAlert(); a.messageText = "Не получилось изменить автозапуск"; a.informativeText = error.localizedDescription; a.runModal()
+            let a = NSAlert(); a.messageText = L("Не получилось изменить автозапуск"); a.informativeText = error.localizedDescription; a.runModal()
         }
     }
     @objc private func chooseFolder() {
@@ -510,6 +513,12 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     }
     @objc private func openPerm() { Permission.openSettings() }
     @objc private func relaunch() { Permission.relaunch() }
+    @objc private func languageChanged(_ p: NSPopUpButton) {
+        let l = Lang.allCases[p.selectedTag()]
+        guard l != Lang.current else { return }
+        Lang.set(l)
+        Permission.relaunch()
+    }
 
     func windowWillClose(_ notification: Notification) { onRecording?(false) }
 }
