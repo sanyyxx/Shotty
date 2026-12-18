@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shotty vs the built-in macOS Screenshot tool — a free upgrade for Mac</title>
+<meta name="description" content="How Shotty compares with ⌘⇧3, ⌘⇧4 and ⌘⇧5 on macOS: clipboard by default, screenshot history, scrolling screenshots, blur, OCR, GIF and MP4. Free and open source.">
+<link rel="canonical" href="https://sanyyxx.github.io/Shotty/compare.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shotty">
+<meta property="og:url" content="https://sanyyxx.github.io/Shotty/compare.html">
+<meta property="og:title" content="Shotty vs the built-in macOS Screenshot tool">
+<meta property="og:description" content="A free, open-source upgrade for ⌘⇧3, ⌘⇧4 and ⌘⇧5 on Mac.">
+<meta property="og:image" content="https://sanyyxx.github.io/Shotty/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Shotty", "item": "https://sanyyxx.github.io/Shotty/" },
+    { "@type": "ListItem", "position": 2, "name": "Compared with macOS Screenshot", "item": "https://sanyyxx.github.io/Shotty/compare.html" }
+  ]
+}
+</script>
+<style>
+:root { --ink: #1d1d1f; --muted: #6e6e73; --bg: #f5f5f7; --card: #fff; --line: #d2d2d7; --accent: #0a5bd6; --green: #1a7f37; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: #0846a6; }
+header { border-bottom: 1px solid rgba(0,0,0,.06); }
+nav { max-width: 960px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; }
+.btn { display: inline-block; border-radius: 999px; font-weight: 600; background: var(--accent); color: #fff; padding: 8px 16px; font-size: 14px; }
+.btn:hover { color: #fff; background: #0846a6; }
+.btn-lg { padding: 15px 28px; font-size: 17px; }
+main { max-width: 960px; margin: 0 auto; padding: 64px 24px 40px; }
+h1 { margin: 0; font-size: clamp(36px, 5.5vw, 56px); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+.lead { margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: var(--muted); max-width: 720px; }
+h2 { margin: 64px 0 0; font-size: 30px; letter-spacing: -.02em; }
+p, li { font-size: 17px; line-height: 1.6; }
+.table { margin-top: 24px; background: var(--card); border-radius: 18px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: left; padding: 14px 18px; font-size: 15px; line-height: 1.45; vertical-align: top; }
+thead th { font-size: 13px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+tbody tr + tr td, tbody tr + tr th { border-top: 1px solid #ececf0; }
+tbody th { font-weight: 600; width: 30%; }
+td.yes { color: var(--green); font-weight: 600; }
+td.no { color: var(--muted); }
+.cta { margin: 64px 0 0; background: var(--card); border-radius: 22px; padding: 40px; text-align: center; }
+.cta p { color: var(--muted); margin: 10px 0 24px; }
+footer { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="./"><img src="favicon-32.png" width="28" height="28" alt="">Shotty</a>
+  <a class="btn" href="https://github.com/sanyyxx/Shotty/releases/latest">Download free</a>
+</nav></header>
+
+<main>
+<h1>Shotty vs the built-in macOS screenshot tool</h1>
+<p class="lead">macOS already takes screenshots with ⌘⇧3, ⌘⇧4 and ⌘⇧5. Shotty keeps those same shortcuts and adds what the built-in tool is missing: clipboard by default, a screenshot history, scrolling captures, blur, OCR, GIF and MP4. It is free and open source.</p>
+
+<h2>Side by side</h2>
+<div class="table">
+<table>
+<thead><tr><th scope="col">What you need</th><th scope="col">macOS Screenshot (built in)</th><th scope="col">Shotty</th></tr></thead>
+<tbody>
+<tr><th scope="row">Where a capture goes</th><td class="no">A file on the desktop by default; hold ⌃ or change Options to copy instead</td><td class="yes">Clipboard by default; a file only if you turn it on</td></tr>
+<tr><th scope="row">Finding earlier shots</th><td class="no">A thumbnail of the last shot for a few seconds</td><td class="yes">Floating history of recent shots, drag any of them out</td></tr>
+<tr><th scope="row">Scrolling / full-page screenshots</th><td class="no">Not available</td><td class="yes">Scroll once, get one stitched image</td></tr>
+<tr><th scope="row">Blur or pixelate sensitive info</th><td class="no">Not in Markup</td><td class="yes">Blur tool in the editor</td></tr>
+<tr><th scope="row">Arrows, boxes, text, numbered steps</th><td class="no">Markup: arrows, shapes, text</td><td class="yes">Arrows, boxes, highlighter, pen, text, numbered steps</td></tr>
+<tr><th scope="row">Copy text from the screen</th><td class="no">Live Text after opening the file in Preview</td><td class="yes">Select an area — text goes to the clipboard; Live Text in the viewer</td></tr>
+<tr><th scope="row">Record the screen</th><td class="no">.mov video</td><td class="yes">Animated GIF or MP4 up to 60 fps</td></tr>
+<tr><th scope="row">Keep a shot on top of other windows</th><td class="no">Not available</td><td class="yes">Pin to screen</td></tr>
+<tr><th scope="row">Shortcuts</th><td>⌘⇧3, ⌘⇧4, ⌘⇧5</td><td class="yes">Same keys by default, all configurable</td></tr>
+<tr><th scope="row">Price</th><td>Included with macOS</td><td class="yes">Free, MIT-licensed</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Looking for a free alternative to paid screenshot apps?</h2>
+<p>Paid Mac screenshot apps such as CleanShot X are popular for clipboard-first captures, history, scrolling screenshots, annotation and screen recording. Shotty covers that everyday core for free: clipboard by default, a floating history you can drag from, scrolling capture, an editor with blur and numbered steps, OCR, GIF and MP4. What Shotty deliberately leaves out is cloud upload and share links — it has no network code at all, so nothing ever leaves your Mac.</p>
+
+<h2>Who Shotty is for</h2>
+<ul>
+<li>People who paste screenshots into chats, tickets and docs all day and don’t want files piling up on the desktop.</li>
+<li>Developers and designers who need quick arrows, blur and GIFs for bug reports.</li>
+<li>Anyone who wants a private, offline tool with no account and no subscription.</li>
+</ul>
+
+<div class="cta">
+  <h2 style="margin: 0">Try Shotty — it’s free</h2>
+  <p>macOS 15 or later · Apple Silicon &amp; Intel · about 1&nbsp;MB</p>
+  <a class="btn btn-lg" href="https://github.com/sanyyxx/Shotty/releases/latest">Download free for Mac</a>
+</div>
+</main>
+
+<footer>
+  <span>© 2026 sanyyxx · MIT License</span>
+  <span><a href="./">Home</a> · <a href="https://github.com/sanyyxx/Shotty">GitHub</a></span>
+</footer>
+</body>
+</html>

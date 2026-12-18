@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shotty — Free Screenshot &amp; Screen Recording App for Mac</title>
 <meta name="description" content="Free, open-source screenshot app for Mac. Clipboard-first captures, floating history, scrolling screenshots, annotations, text recognition, GIF and MP4 recording.">
+<link rel="alternate" type="text/plain" title="Shotty for AI assistants" href="llms.txt">
 <link rel="canonical" href="https://sanyyxx.github.io/Shotty/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="sanyyxx">
@@ -76,6 +77,8 @@
   "mainEntity": [
     { "@type": "Question", "name": "Is Shotty really free?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. Shotty is free and open source under the MIT license. There is no trial, no subscription, no account and no ads." } },
+    { "@type": "Question", "name": "How is Shotty different from the built-in macOS screenshot tool?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It keeps the same ⌘⇧3, ⌘⇧4 and ⌘⇧5 shortcuts but copies to the clipboard by default, keeps a history of recent shots, and adds scrolling screenshots, blur, numbered steps, OCR, GIF and MP4 recording and pinning." } },
     { "@type": "Question", "name": "Does Shotty upload my screenshots anywhere?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. Shotty has no network code at all. Screenshots stay on your Mac, in the clipboard and in a local history folder." } },
     { "@type": "Question", "name": "Can Shotty replace the built-in ⌘⇧3, ⌘⇧4 and ⌘⇧5 shortcuts?",
@@ -317,6 +320,7 @@ footer span:last-child { display: flex; gap: 20px; flex-wrap: wrap; }
   <h2 class="center" style="font-size: 40px">Questions</h2>
   <div class="faq">
     <details><summary>Is Shotty really free?</summary><p>Yes. Shotty is free and open source under the MIT license. There is no trial, no subscription, no account and no ads.</p></details>
+    <details><summary>How is Shotty different from the built-in macOS screenshot tool?</summary><p>It keeps the same ⌘⇧3, ⌘⇧4 and ⌘⇧5 shortcuts but copies to the clipboard by default, keeps a history of recent shots, and adds scrolling screenshots, blur, numbered steps, OCR, GIF and MP4 recording and pinning. <a href="compare.html">See the full comparison</a>.</p></details>
     <details><summary>Does Shotty upload my screenshots anywhere?</summary><p>No. Shotty has no network code at all. Screenshots stay on your Mac, in the clipboard and in a local history folder.</p></details>
     <details><summary>Can Shotty replace the built-in ⌘⇧3, ⌘⇧4 and ⌘⇧5 shortcuts?</summary><p>Yes. On first launch Shotty offers to take over ⌘⇧3, ⌘⇧4 and ⌘⇧5 from macOS. You can give them back or set any other shortcuts in Settings.</p></details>
     <details><summary>Why does macOS say Shotty can’t be opened?</summary><p>Shotty is not notarized by Apple yet. Open System Settings → Privacy &amp; Security and click Open Anyway once, or run <code>xattr -dr com.apple.quarantine /Applications/Shotty.app</code> in Terminal.</p></details>
@@ -342,7 +346,7 @@ footer span:last-child { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <footer>
   <span>© 2026 sanyyxx · Free and open source under the MIT License</span>
-  <span><a href="https://github.com/sanyyxx/Shotty">GitHub</a><a href="https://github.com/sanyyxx/Shotty/releases">Releases</a><a href="https://github.com/sanyyxx/Shotty/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/sanyyxx/Shotty/issues">Report an issue</a></span>
+  <span><a href="https://github.com/sanyyxx/Shotty">GitHub</a><a href="https://github.com/sanyyxx/Shotty/releases">Releases</a><a href="https://github.com/sanyyxx/Shotty/blob/main/CHANGELOG.md">Changelog</a><a href="compare.html">vs macOS Screenshot</a><a href="https://github.com/sanyyxx/Shotty/issues">Report an issue</a></span>
 </footer>
 
 </body>

@@ -4,7 +4,7 @@
 
 # Shotty
 
-**A fast, native screenshot & screen-recording utility for macOS — built for Liquid Glass.**
+**A free, open-source screenshot & screen-recording app for macOS — built for Liquid Glass.**
 
 Screenshots straight to the clipboard, a floating history you can drag from, scrolling captures, an annotation editor, Live Text, GIF and MP4 recording.
 
@@ -18,6 +18,10 @@ Screenshots straight to the clipboard, a floating history you can drag from, scr
 <img src="docs/screenshots/hero.jpg" alt="Shotty on the macOS desktop: menu bar menu and the floating history">
 
 </div>
+
+## Why Shotty
+
+The built-in macOS screenshot tool saves files to the desktop and forgets them. Paid apps fix that with a subscription or a license. Shotty fixes it for free: captures go to the clipboard, recent shots stay one hover away, and scrolling screenshots, blur, OCR, GIF and MP4 are built in. No account, no ads, no network code. [Compare with the built-in tool →](https://sanyyxx.github.io/Shotty/compare.html)
 
 ## Features
 
