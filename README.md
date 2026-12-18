@@ -36,6 +36,7 @@ Screenshots straight to the clipboard, a floating history you can drag from, scr
 - **Your shortcuts** — use the standard ⌘⇧3 / ⌘⇧4 / ⌘⇧5 (Shotty can take them over from macOS for you) or set your own.
 - **Native & light** — pure Swift + AppKit, no Electron, no dependencies, universal binary (Apple Silicon + Intel), a download of about 1 MB.
 - **Private** — no network code at all. Your screenshots never leave your Mac.
+- **English and Russian** — switch the language in Settings → General.
 
 ## Install
 
@@ -116,7 +117,7 @@ scripts/                release helpers
 
 ## Roadmap
 
-- [ ] English interface (the UI is in Russian for now)
+- [x] English and Russian interface
 - [ ] Notarized builds
 - [ ] Homebrew cask
 - [ ] Auto-update

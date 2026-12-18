@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-18
+
+### Added
+- English interface, now the default.
+- Language picker in Settings → General (English / Русский).
+
+### Changed
+- Permission prompts in English.
+
 ## [1.0.0] — 2026-12-18
 
 First public release.
@@ -19,4 +28,5 @@ First public release.
 - Configurable global shortcuts; optional takeover of ⌘⇧3 / ⌘⇧4 / ⌘⇧5.
 - Liquid Glass interface on macOS 26: menu bar panel, settings, history, viewer, editor, recording controls, toasts.
 
+[1.1.0]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sanyyxx/Shotty/releases/tag/v1.0.0
