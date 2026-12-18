@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] — 2026-12-18
+
+### Fixed
+- Buttons in the viewer and editor toolbars and in other glass panels are vertically centered again instead of sitting at the bottom of the capsule.
+- The screenshot count in the history header is centered in its badge.
+
 ## [1.1.1] — 2026-12-18
 
 ### Changed
@@ -33,6 +39,7 @@ First public release.
 - Configurable global shortcuts; optional takeover of ⌘⇧3 / ⌘⇧4 / ⌘⇧5.
 - Liquid Glass interface on macOS 26: menu bar panel, settings, history, viewer, editor, recording controls, toasts.
 
+[1.1.2]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.2
 [1.1.1]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.1
 [1.1.0]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sanyyxx/Shotty/releases/tag/v1.0.0
