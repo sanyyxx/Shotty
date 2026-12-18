@@ -13,7 +13,7 @@ Screenshots straight to the clipboard, a floating history you can drag from, scr
 ![Swift](https://img.shields.io/badge/Swift-native-F05138?logo=swift&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[Русская версия](README.ru.md)
+[Website](https://sanyyxx.github.io/Shotty/) · [Русская версия](README.ru.md)
 
 <img src="docs/screenshots/hero.jpg" alt="Shotty on the macOS desktop: menu bar menu and the floating history">
 

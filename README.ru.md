@@ -13,7 +13,7 @@
 ![Swift](https://img.shields.io/badge/Swift-native-F05138?logo=swift&logoColor=white)
 [![Лицензия: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[English version](README.md)
+[Сайт](https://sanyyxx.github.io/Shotty/) · [English version](README.md)
 
 <img src="docs/screenshots/hero.jpg" alt="Shotty на рабочем столе macOS: меню в строке меню и история снимков">
 
