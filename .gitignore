@@ -1,0 +1,17 @@
+# сборка
+build/
+*.dmg
+*.zip
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# редакторы
+.vscode/
+.idea/
+*.swp
+xcuserdata/
+.swiftpm/
