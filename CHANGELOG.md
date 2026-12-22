@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.4] — 2026-12-22
+
+### Fixed
+- Settings no longer pops up after you close the editor, the viewer or a pinned screenshot.
+
+### Changed
+- Settings opens at launch only on the first run, when the Screen Recording permission is missing, or when the menu bar icon is hidden. Launching Shotty again still opens it.
+
 ## [1.1.3] — 2026-12-22
 
 ### Fixed
@@ -44,6 +52,7 @@ First public release.
 - Configurable global shortcuts; optional takeover of ⌘⇧3 / ⌘⇧4 / ⌘⇧5.
 - Liquid Glass interface on macOS 26: menu bar panel, settings, history, viewer, editor, recording controls, toasts.
 
+[1.1.4]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.4
 [1.1.3]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.3
 [1.1.2]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.2
 [1.1.1]: https://github.com/sanyyxx/Shotty/releases/tag/v1.1.1
