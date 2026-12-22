@@ -134,6 +134,7 @@ final class PinWindow: NSPanel, NSWindowDelegate {
         guard let img = NSImage(contentsOf: url) else { return }
         let w = PinWindow(url: url, image: img)
         all.append(w)
+        SettingsWindowController.shared.dismiss()
         w.makeKeyAndOrderFront(nil)
         w.attachShadow()
         NSApp.activate(ignoringOtherApps: true)

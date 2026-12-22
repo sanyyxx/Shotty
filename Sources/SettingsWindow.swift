@@ -96,6 +96,13 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         window?.makeKeyAndOrderFront(nil)
     }
 
+    /// Убрать настройки, оставшиеся открытыми позади: когда закрывается редактор, просмотр или выделение области,
+    /// macOS поднимает следующее окно приложения, и настройки выскакивали бы поверх всего.
+    func dismiss() {
+        guard let window, window.isVisible else { return }
+        window.close()
+    }
+
     // MARK: строительные блоки
 
     /// Растянуть все элементы вертикального стека на его ширину.

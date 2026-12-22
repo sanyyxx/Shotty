@@ -434,6 +434,7 @@ final class EditorController: NSObject, NSWindowDelegate {
         guard let e = EditorController(url: url) else { Toast.show(L("Не удалось открыть картинку")); return }
         open.append(e)
         HistoryPanel.shared.hide()
+        SettingsWindowController.shared.dismiss()
         NSApp.activate(ignoringOtherApps: true)
         e.window.makeKeyAndOrderFront(nil)
         e.window.makeFirstResponder(e.canvas)

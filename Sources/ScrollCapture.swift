@@ -155,6 +155,7 @@ enum RegionSelector {
             windows = []
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { completion(r) } // дать оверлею исчезнуть
         }
+        SettingsWindowController.shared.dismiss()
         for screen in NSScreen.screens {
             let w = SelectionWindow(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
             w.level = .screenSaver

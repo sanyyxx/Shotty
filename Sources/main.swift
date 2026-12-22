@@ -21,9 +21,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         let hk = Settings.shared.hotKey(for: .region)?.displayString ?? ""
         Toast.show(String(format: L("Shotty запущен · %@ — скриншот области"), hk), seconds: 2.5)
+        // Настройки сами открываются только когда они нужны: первый запуск, нет разрешения на запись экрана
+        // или спрятан значок в строке меню (тогда иначе до них не добраться).
+        let firstRun = Settings.shared.useSystemCombos == nil
         decideSystemCombos()
-        // Открыли руками (не автозапуск при входе) — показываем окно, чтобы было видно, что всё работает.
-        if !launchedAsLoginItem() { SettingsWindowController.shared.show() }
+        if !launchedAsLoginItem(), firstRun || !CGPreflightScreenCaptureAccess() || !Settings.shared.showMenuBarIcon {
+            SettingsWindowController.shared.show()
+        }
     }
 
     /// ⌘⇧3/4/5 по умолчанию: если системные снимки уже выключены — просто берём их, иначе один раз спрашиваем.

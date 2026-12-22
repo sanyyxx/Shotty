@@ -17,6 +17,7 @@ final class ViewerController: NSWindowController, NSWindowDelegate {
         }
         let c = ViewerController(url: url, image: img)
         open[url] = c
+        SettingsWindowController.shared.dismiss()
         c.window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
