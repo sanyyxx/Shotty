@@ -308,14 +308,15 @@ final class GifRecorder: NSObject, SCStreamDelegate, SCStreamOutput, SCRecording
         let glass = makeGlass(cornerRadius: h / 2, content: stack)
         glass.frame = stack.frame
         stack.autoresizingMask = [.width, .height]
-        let p = NonActivatingPanel(contentRect: NSRect(origin: origin, size: NSSize(width: w, height: h)),
+        let (host, frame) = shadowed(glass, radius: h / 2, card: NSRect(origin: origin, size: NSSize(width: w, height: h)))
+        let p = NonActivatingPanel(contentRect: frame,
                                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.level = .floating
         p.backgroundColor = .clear
         p.isOpaque = false
-        p.hasShadow = true
+        p.hasShadow = false
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        p.contentView = glass
+        p.contentView = host
         p.orderFrontRegardless()
         controls = p
     }

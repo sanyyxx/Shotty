@@ -380,16 +380,17 @@ final class ScrollSession {
         var origin = NSPoint(x: min(max(rect.midX - w / 2, screen.minX + 8), screen.maxX - w - 8), y: rect.minY - h - 22)
         if origin.y < screen.minY { origin.y = rect.maxY + 22 }
         if origin.y + h > screen.maxY { origin.y = rect.minY + 12 } // нет места — внутри области снизу (попадёт только в последний кадр)
-        let p = NonActivatingPanel(contentRect: NSRect(origin: origin, size: NSSize(width: w, height: h)),
+        let bg = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: w, height: h))
+        let (host, frame) = shadowed(bg, radius: 12, card: NSRect(origin: origin, size: NSSize(width: w, height: h)))
+        let p = NonActivatingPanel(contentRect: frame,
                                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.level = .floating
         p.backgroundColor = .clear
         p.isOpaque = false
-        p.hasShadow = true
+        p.hasShadow = false
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        let bg = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: w, height: h))
         bg.material = .hudWindow; bg.state = .active
-        bg.wantsLayer = true; bg.layer?.cornerRadius = 12
+        bg.wantsLayer = true; bg.layer?.cornerRadius = 12; bg.layer?.masksToBounds = true
         status = NSTextField(labelWithString: L("Начинаю…"))
         status.font = .systemFont(ofSize: 12, weight: .medium)
         status.lineBreakMode = .byTruncatingTail
@@ -401,7 +402,7 @@ final class ScrollSession {
         cancel.bezelStyle = .rounded
         cancel.frame = NSRect(x: w - 184, y: 8, width: 86, height: 28)
         [status, cancel, done].forEach { bg.addSubview($0!) }
-        p.contentView = bg
+        p.contentView = host
         p.orderFrontRegardless()
         controls = p
     }

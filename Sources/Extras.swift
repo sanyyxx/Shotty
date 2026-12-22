@@ -79,16 +79,17 @@ enum Toast {
         let mouse = NSEvent.mouseLocation
         let screen = NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) } ?? NSScreen.main!
         let vf = screen.visibleFrame
-        let final = NSRect(x: (vf.midX - w / 2).rounded(), y: vf.minY + 80, width: w, height: h)
+        let (host, final) = shadowed(glass, radius: min(h / 2, 21),
+                                     card: NSRect(x: (vf.midX - w / 2).rounded(), y: vf.minY + 80, width: w, height: h))
         let p = NonActivatingPanel(contentRect: final.offsetBy(dx: 0, dy: -14),
                                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.level = .statusBar
         p.backgroundColor = .clear
         p.isOpaque = false
-        p.hasShadow = true
+        p.hasShadow = false
         p.ignoresMouseEvents = true
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        p.contentView = glass
+        p.contentView = host
         // если тост сменил другой — без анимации появления, чтобы не мигало
         p.alphaValue = old == nil ? 0 : 1
         if old != nil { p.setFrame(final, display: false) }
@@ -134,6 +135,7 @@ final class PinWindow: NSPanel, NSWindowDelegate {
         let w = PinWindow(url: url, image: img)
         all.append(w)
         w.makeKeyAndOrderFront(nil)
+        w.attachShadow()
         NSApp.activate(ignoringOtherApps: true)
     }
 
@@ -150,7 +152,7 @@ final class PinWindow: NSPanel, NSWindowDelegate {
                    styleMask: [.borderless, .nonactivatingPanel, .resizable], backing: .buffered, defer: false)
         level = .floating
         isMovableByWindowBackground = true
-        hasShadow = true
+        hasShadow = false // тень — отдельным окном под снимком, см. attachShadow
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         isReleasedWhenClosed = false
         backgroundColor = .clear
@@ -201,9 +203,42 @@ final class PinWindow: NSPanel, NSWindowDelegate {
         let glass = makeGlass(cornerRadius: 12 + Self.pad, content: container)
         container.frame = NSRect(origin: .zero, size: size)
         container.autoresizingMask = [.width, .height]
-        contentView = glass
+        // у стекла своя мягкая тень; без полей окно режет её прямоугольником и за скруглением видны серые углы
+        let host = NSView(frame: container.frame)
+        host.wantsLayer = true
+        host.layer?.cornerRadius = 12 + Self.pad
+        host.layer?.masksToBounds = true
+        glass.frame = host.bounds
+        glass.autoresizingMask = [.width, .height]
+        host.addSubview(glass)
+        contentView = host
         v.toolTip = L("Тащи — двигать · Колёсико — размер · ⌥+колёсико — прозрачность · Двойной клик / Esc — закрыть")
     }
+
+    /// Своё окно под тень: поля в самом окне снимка мешали бы тянуть его за края.
+    private var shadowWindow: NSWindow?
+    private var shadowFrame: NSRect { frame.insetBy(dx: -GlassShadowView.margin, dy: -GlassShadowView.margin) }
+
+    private func attachShadow() {
+        let m = GlassShadowView.margin
+        let s = NonActivatingPanel(contentRect: shadowFrame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        s.level = level
+        s.backgroundColor = .clear
+        s.isOpaque = false
+        s.hasShadow = false
+        s.ignoresMouseEvents = true
+        s.hidesOnDeactivate = false
+        s.isReleasedWhenClosed = false
+        s.collectionBehavior = collectionBehavior
+        s.contentView = GlassShadowView(frame: NSRect(origin: .zero, size: shadowFrame.size), radius: 12 + Self.pad,
+                                        insets: NSEdgeInsets(top: m, left: m, bottom: m, right: m))
+        addChildWindow(s, ordered: .below)
+        shadowWindow = s
+    }
+
+    func windowDidResize(_ notification: Notification) { shadowWindow?.setFrame(shadowFrame, display: true) }
+
+    override var alphaValue: CGFloat { didSet { shadowWindow?.alphaValue = alphaValue } }
 
     /// При растягивании за край держим пропорции снимка (рамка — сверху).
     func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
@@ -221,6 +256,7 @@ final class PinWindow: NSPanel, NSWindowDelegate {
     }
 
     func closePin() {
+        if let s = shadowWindow { removeChildWindow(s); s.orderOut(nil); shadowWindow = nil }
         orderOut(nil)
         PinWindow.all.removeAll { $0 === self }
     }

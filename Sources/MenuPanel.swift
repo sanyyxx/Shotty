@@ -38,16 +38,19 @@ final class MenuPanel {
         let screen = NSScreen.screens.first { $0.frame.contains(NSPoint(x: b.midX, y: b.midY)) } ?? NSScreen.main!
         let vf = screen.visibleFrame
         let x = min(max(b.midX - size.width / 2, vf.minX + 8), vf.maxX - size.width - 8)
-        let final = NSRect(x: x.rounded(), y: (b.minY - 6 - size.height).rounded(), width: size.width, height: size.height)
+        let card = NSRect(x: x.rounded(), y: (b.minY - 6 - size.height).rounded(), width: size.width, height: size.height)
+        // сверху поле только до строки меню, чтобы окно не перекрывало иконку
+        let (host, final) = shadowed(glass, radius: 22, card: card, top: 6)
+        host.onOutsideClick = { [weak self] in self?.close() }
 
         let p = KeyPanel(contentRect: final.offsetBy(dx: 0, dy: 6), styleMask: [.borderless, .nonactivatingPanel],
                          backing: .buffered, defer: false)
         p.level = .popUpMenu
         p.backgroundColor = .clear
         p.isOpaque = false
-        p.hasShadow = true
+        p.hasShadow = false
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        p.contentView = glass
+        p.contentView = host
         p.alphaValue = 0
         p.onEscape = { [weak self] in self?.close() }
         p.makeKeyAndOrderFront(nil)

@@ -46,6 +46,62 @@ func makeGlass(cornerRadius: CGFloat, content: NSView) -> NSView {
     return v
 }
 
+/// Тень вокруг скруглённой карточки, нарисованная вручную.
+/// Системная (`hasShadow`) обводит окно со стеклом чёрной рамкой, а у активного окна ещё и с прямыми углами:
+/// стекло само отбрасывает мягкую тень, и без полей она обрезается прямоугольником окна. Под самой карточкой не рисуем, чтобы стекло не темнело.
+final class GlassShadowView: NSView {
+    /// Запас вокруг карточки, в который помещается тень.
+    static let margin: CGFloat = 28
+    private let radius: CGFloat
+    private let insets: NSEdgeInsets
+    /// Клик по прозрачному полю вокруг карточки.
+    var onOutsideClick: (() -> Void)?
+
+    init(frame: NSRect, radius: CGFloat, insets: NSEdgeInsets) {
+        self.radius = radius
+        self.insets = insets
+        super.init(frame: frame)
+        wantsLayer = true
+        layerContentsRedrawPolicy = .duringViewResize
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    var cardRect: NSRect {
+        NSRect(x: insets.left, y: insets.bottom,
+               width: bounds.width - insets.left - insets.right, height: bounds.height - insets.top - insets.bottom)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        let card = NSBezierPath(roundedRect: cardRect, xRadius: radius, yRadius: radius)
+        let outside = NSBezierPath(rect: bounds)
+        outside.append(card)
+        outside.windingRule = .evenOdd
+        outside.addClip()
+        let sh = NSShadow()
+        sh.shadowColor = NSColor.black.withAlphaComponent(0.3)
+        sh.shadowBlurRadius = 20
+        sh.shadowOffset = NSSize(width: 0, height: -5)
+        sh.set()
+        NSColor.black.setFill()
+        // заливка на пункт меньше выреза, иначе она просвечивает на сглаженном краю тёмной линией
+        NSBezierPath(roundedRect: cardRect.insetBy(dx: 1, dy: 1), xRadius: radius - 1, yRadius: radius - 1).fill()
+    }
+
+    override func mouseDown(with event: NSEvent) { onOutsideClick?() }
+}
+
+/// Окно больше карточки на поля под тень: возвращает его содержимое и рамку для карточки в `card` (экранные координаты).
+func shadowed(_ glass: NSView, radius: CGFloat, card: NSRect, top: CGFloat = GlassShadowView.margin) -> (view: GlassShadowView, frame: NSRect) {
+    let m = GlassShadowView.margin
+    let frame = NSRect(x: card.minX - m, y: card.minY - m, width: card.width + m * 2, height: card.height + m + top)
+    let host = GlassShadowView(frame: NSRect(origin: .zero, size: frame.size), radius: radius,
+                               insets: NSEdgeInsets(top: top, left: m, bottom: m, right: m))
+    glass.frame = host.cardRect
+    glass.autoresizingMask = [.width, .height]
+    host.addSubview(glass)
+    return (host, frame)
+}
+
 /// Горизонтальный стек, растянутый через frame, сжимается до своей высоты и прилипает к низу капсулы.
 /// Кладём его в подложку и центрируем по вертикали ограничениями.
 private func centeredRow(_ view: NSView) -> NSView {
